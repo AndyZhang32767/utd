@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "sources": {
     "db.text.json": {
       "url": "https://raw.githubusercontent.com/EhTagTranslation/DatabaseReleases/master/db.text.json",
@@ -27,7 +27,15 @@
     "ht": 0
   },
   "files": {
-    "utd.sqlite": "1bd0bf101108e76e101c1e84cb4eb653304bf31e0ec953129e3208cf079f2b5d",
+    "utd.sqlite": "f41ff0d7edbf477f972d3f1dbc6835940c26f4ff5ce9e357c8a8c08775348a22",
     "utd.jsonl": "48c62277f8892aaaf17b0b5cc607b57b94851f97e94bd529143c0f7e9ddef906"
+  },
+  "jm": {
+    "sha256": "107164f85882da625a29ae98d585103ac15724b8585429c2b2576b329bc0e1f8",
+    "terms": 87,
+    "linked": 43,
+    "links": 75,
+    "multi_concept": 31,
+    "multi_name": 24
   }
 }

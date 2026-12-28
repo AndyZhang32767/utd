@@ -19,4 +19,5 @@ jobs:
           path: |
             dist/
             README.md
+            jm.json
             LICENSE-data.md

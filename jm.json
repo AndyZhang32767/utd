@@ -1,0 +1,843 @@
+[
+  {
+    "namespace": "artist",
+    "name": "dweryang",
+    "translation": "DWERYANG",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/tag_translations/jm/zh-Hans.json@ca17fccff9887541728c189891f86a0be821e475"
+    ]
+  },
+  {
+    "namespace": "artist",
+    "name": "myungram",
+    "translation": "myungram",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/tag_translations/jm/zh-Hans.json@ca17fccff9887541728c189891f86a0be821e475"
+    ]
+  },
+  {
+    "namespace": "artist",
+    "name": "yongnak",
+    "translation": "Yongnak",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/tag_translations/jm/zh-Hans.json@ca17fccff9887541728c189891f86a0be821e475"
+    ]
+  },
+  {
+    "namespace": "artist",
+    "name": "雙龍",
+    "translation": "雙龍",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/tag_translations/jm/zh-Hans.json@ca17fccff9887541728c189891f86a0be821e475"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "CG",
+    "translation": "CG",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "NTR",
+    "translation": "NTR",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "Yaoi",
+    "translation": "Yaoi",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "ryona",
+    "translation": "ryona",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "亚人",
+    "translation": "亚人",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "亞人",
+    "translation": "亞人",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "人妻",
+    "translation": "人妻",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "催眠",
+    "translation": "催眠",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "兔女郎",
+    "translation": "兔女郎",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "全彩",
+    "translation": "全彩",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "其他制服",
+    "translation": "其他制服",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "兽交",
+    "translation": "兽交",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "剧情向",
+    "translation": "剧情向",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "劇情",
+    "translation": "剧情",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/tag_translations/jm/zh-Hans.json@ca17fccff9887541728c189891f86a0be821e475"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "劇情向",
+    "translation": "剧情向",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/tag_translations/jm/zh-Hans.json@ca17fccff9887541728c189891f86a0be821e475"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "劇情向",
+    "translation": "劇情向",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "女仆",
+    "translation": "女仆",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "女僕",
+    "translation": "女僕",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "女性向",
+    "translation": "女性向",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "女性支配",
+    "translation": "女性主导",
+    "sources": [
+      "utd:alias"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "女性支配",
+    "translation": "女性支配",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "女装",
+    "translation": "女装",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "女裝",
+    "translation": "女裝",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "完結",
+    "translation": "完結",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "完结",
+    "translation": "完结",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "巨乳",
+    "translation": "巨乳",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "御姐",
+    "translation": "御姐",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "性轉",
+    "translation": "性轉",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "性转",
+    "translation": "性转",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "怪物女孩",
+    "translation": "怪物女孩",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "怪物女孩",
+    "translation": "魔物娘",
+    "sources": [
+      "utd:alias"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "扶他",
+    "translation": "扶他",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "扶他",
+    "translation": "扶她",
+    "sources": [
+      "utd:alias"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "护士",
+    "translation": "护士",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "教师",
+    "translation": "教师",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "教師",
+    "translation": "教師",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "无修正",
+    "translation": "无修正",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "束縛",
+    "translation": "束縛",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "束缚",
+    "translation": "束缚",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "校服",
+    "translation": "校服",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "泳装",
+    "translation": "泳装",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "泳裝",
+    "translation": "泳裝",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "無修正",
+    "translation": "無修正",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "熟女",
+    "translation": "熟女",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "猎奇",
+    "translation": "猎奇",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "獵奇",
+    "translation": "獵奇",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "獸交",
+    "translation": "獸交",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "痴女",
+    "translation": "痴女",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "癡女",
+    "translation": "癡女",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "百合",
+    "translation": "百合",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "皮物",
+    "translation": "皮物",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "眼鏡",
+    "translation": "眼鏡",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "眼鏡",
+    "translation": "眼镜👓",
+    "sources": [
+      "utd:alias"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "眼镜",
+    "translation": "眼镜",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "眼镜",
+    "translation": "眼镜👓",
+    "sources": [
+      "utd:alias"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "禁漫書庫",
+    "translation": "禁漫书库",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/tag_translations/jm/zh-Hans.json@ca17fccff9887541728c189891f86a0be821e475"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "禁漫汉化组",
+    "translation": "禁漫汉化组",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "禁漫漢化組",
+    "translation": "禁漫漢化組",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "站長推薦",
+    "translation": "站長推薦",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "站长推荐",
+    "translation": "站长推荐",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "純愛",
+    "translation": "純愛",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "純炮友",
+    "translation": "纯炮友",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/tag_translations/jm/zh-Hans.json@ca17fccff9887541728c189891f86a0be821e475"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "纯爱",
+    "translation": "纯爱",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "群交",
+    "translation": "乱交",
+    "sources": [
+      "utd:alias"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "群交",
+    "translation": "群交",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "肛交",
+    "translation": "肛交",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "自慰",
+    "translation": "自慰",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "药物",
+    "translation": "药物",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "藥物",
+    "translation": "藥物",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "血腥暴力",
+    "translation": "血腥暴力",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "触手",
+    "translation": "触手",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "觸手",
+    "translation": "觸手",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "調教",
+    "translation": "調教",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "護士",
+    "translation": "護士",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "调教",
+    "translation": "调教",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "貧乳",
+    "translation": "貧乳",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "贫乳",
+    "translation": "贫乳",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "足交",
+    "translation": "足交",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "连裤袜",
+    "translation": "连裤袜",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "連褲襪",
+    "translation": "連褲襪",
+    "sources": [
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "連載中",
+    "translation": "连载中",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/tag_translations/jm/zh-Hans.json@ca17fccff9887541728c189891f86a0be821e475"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "重口",
+    "translation": "重口",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "野外露出",
+    "translation": "野外露出",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "阿黑顏",
+    "translation": "阿黑顏",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "阿黑颜",
+    "translation": "阿黑颜",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "青年漫",
+    "translation": "青年漫",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "青年漫",
+    "translation": "青年漫画",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/tag_translations/jm/zh-Hans.json@ca17fccff9887541728c189891f86a0be821e475"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "非H",
+    "translation": "非H",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "韓漫",
+    "translation": "韩漫",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/tag_translations/jm/zh-Hans.json@ca17fccff9887541728c189891f86a0be821e475"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "騎大車",
+    "translation": "騎大車",
+    "sources": [
+      "BB-CHICKEN/venera-jm/recode-jm.js@d9e3e3ef319b1a04784e730bee5c008a20325292",
+      "venera-app/venera-configs/jm.js@f083689f98b29266d97e787a2d956e86c2c26d95"
+    ]
+  },
+  {
+    "namespace": "tag",
+    "name": "骑大车",
+    "translation": "骑大车",
+    "sources": [
+      "twobirdsfly/Hentai-Park/assets/sources/jm.js@92cf5aaaa64957a26bb3f97a6ec5e6d57052e607"
+    ]
+  }
+]

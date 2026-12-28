@@ -4,7 +4,7 @@ import json
 import sqlite3
 import tempfile
 from pathlib import Path
-import utd
+import utd, jm
 
 def restore():
     manifest=json.loads((utd.OUT/'manifest.json').read_text('utf8'))
@@ -24,6 +24,7 @@ def restore():
                 db.executemany('insert into native values(?,?,?,?,?)',[(s,n,v,uid,k) for s,n,v,k in row['native']])
                 db.executemany('insert into alias values(?,?,?,?,?)',[(utd.norm(v),utd.fold(v),uid,s,v) for s,v in row['terms']])
             db.executescript(utd.INDEXES)
+            jm.install(db,utd.fold)
             if db.execute('pragma integrity_check').fetchone()[0]!='ok' or db.execute('select count(*) from concept').fetchone()[0]!=manifest['concepts']:
                 raise ValueError('Database failed integrity check')
         finally:

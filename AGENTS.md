@@ -47,3 +47,18 @@ for i, start in enumerate(range(0, len(data), 600000)):
 ```
 
 重新运行 python restore.py 和 python -m unittest -v，检查 git status。JSONL 摘要必须一致，SQLite 二进制摘要可能随 SQLite 版本变化，另需检查 integrity_check。提交时同时包含快照、清单、修订和相关测试。不得将未经审校的机翻、访问令牌、会话 Cookie 或私人搜索记录写入仓库。
+
+## JM 增量数据维护
+
+- jm.json 与基础 JSONL 分开维护。采集只允许公开元数据，不保存页面、私人记录和凭据。分类检索词、真实详情、人工别名应写明各自来源。
+- 对齐键是命名空间和折叠后的译名；输出按原始拼写区分。不要强制一一映射。独立 JM 词条无 UTD ID 时仍须可查。精确命中不得截断，片段匹配不得入库。
+- 改动 jm.json 后运行 python restore.py 和 python -m unittest -v。只更新 JM 时在根目录运行以下代码刷新 dist/manifest.json，无须重打基础分片。
+
+```python
+import json, sqlite3, jm, utd
+p = utd.OUT / "manifest.json"
+m = json.loads(p.read_text("utf8"))
+m["jm"] = jm.stats(sqlite3.connect(utd.DB))
+m["files"]["utd.sqlite"] = utd.digest(utd.DB.read_bytes())
+p.write_text(json.dumps(m, indent=2), "utf8")
+```

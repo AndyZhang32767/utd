@@ -1,4 +1,5 @@
-"""Universal Tag Database 0.1.0 | Python 3.10+"""
+"""Universal Tag Database 0.2.0 | Python 3.10+"""
+import jm
 import argparse, hashlib, json, re, sqlite3, unicodedata, urllib.request
 from pathlib import Path
 
@@ -102,11 +103,13 @@ def build(folder=None):
     if set(overrides)-seen:
         raise ValueError('Unknown override keys: '+str(set(overrides)-seen))
     con.executescript(INDEXES)
-    stats = dict(version='0.1.0',sources=meta,concepts=len(keys),
+    jm.install(con,fold)
+    stats = dict(version='0.2.0',sources=meta,concepts=len(keys),
                  missing_tw=con.execute('select count(*) from concept where tw is null').fetchone()[0],
                  collisions={s:con.execute('select count(*) from (select ns,name from native where site=? group by ns,name having count(distinct id)>1)',(s,)).fetchone()[0] for s in ('nh','ht')})
     if con.execute('pragma integrity_check').fetchone()[0]!='ok':
         raise ValueError('bad database')
+    stats['jm']=jm.stats(con)
     con.close()
     tmp.replace(DB)
     (OUT/'utd.jsonl.tmp').replace(OUT/'utd.jsonl')
@@ -147,7 +150,10 @@ def convert(db,source,target,text,limit=12):
     if not matches:
         matches=lookup('folded',fold(value))
         mode='variant'
-    if not matches and source=='jm':
+    direct=jm.entries(db,fold,value,ns,source,set()) if source in ('jm','auto') else []
+    if direct:
+        matches.update(uid for entry in direct for uid in entry['ids'])
+    if not direct and not matches and source=='jm':
         # Mixed-script fragments are suggestions only; intersect across the same concept.
         parts=re.findall(r'[a-z0-9]+|[一-鿿]+',fold(value))
         if 2<=len(parts)<=6 and len(value)<=128:
@@ -156,13 +162,19 @@ def convert(db,source,target,text,limit=12):
             matches=set.intersection(*groups)
             if ns:
                 matches={u for u in matches if u.split(':',1)[0] in (FLAT if ns=='tag' else {ns})}
-    if not matches and len(fold(value))>=2:
+    if not direct and not matches and len(fold(value))>=2:
         mode='partial'
         matches=ids('select distinct id from alias where instr(folded,?)>0',(fold(value),))
         if ns:
             matches={u for u in matches if u.split(':',1)[0] in (FLAT if ns=='tag' else {ns})}
+    if mode=='partial':
+        jm_entries=[]
+    elif target=='jm' or source in ('jm','auto'):
+        jm_entries=jm.entries(db,fold,value,ns,source,matches)
+    else:
+        jm_entries=[]
     results=[]
-    for uid in sorted(matches)[:limit]:
+    for uid in sorted(matches)[:None if (source=="jm" or target=="jm") and mode!="partial" else limit]:
         n,en,cn,tw=db.execute('select ns,en,cn,tw from concept where id=?',(uid,)).fetchone()
         outputs=[]
         for a,b,k in db.execute('select ns,name,kind from native where site=? and id=?',(target,uid)):
@@ -175,7 +187,9 @@ def convert(db,source,target,text,limit=12):
     status='unknown' if not matches else 'ambiguous' if len(matches)>1 else mode
     if results and not results[0]['targets'] and len(matches)==1:
         status='unsupported'
-    return dict(input=text,status=status,match=mode if matches else None,count=len(matches),results=results)
+    if jm_entries and not matches:
+        status='jm_only'
+    return dict(input=text,jmEntries=jm_entries,jmCount=len(jm_entries),status=status,match=mode if matches else None,count=len(matches),results=results)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

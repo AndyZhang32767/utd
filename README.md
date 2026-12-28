@@ -2,7 +2,7 @@
 
 UTD 为多站点漫画客户端提供离线标签翻译与查询。输入英文原始键、简体中文、繁體中文或别名，UTD 会找出对应概念，再给出目标站点的标签候选。它可以独立运行，也能由 EH Web 的 Provider 调用。词库仅包含标签元数据，可能含成人向词汇。
 
-**v0.1.0** 合并了 EhTagTranslation 和 EhPanda 的 45,284 个概念。NH、HT 各生成 45,273 条规则映射。NH 有 489 组同名冲突。1,240 个简中名称与原始键相同，可能是保留原名的专名。此版本未核对 NH、HT、JM 全站目录。
+**v0.2.0** 合并了 EhTagTranslation 和 EhPanda 的 45,284 个概念。NH、HT 各生成 45,273 条规则映射。NH 有 489 组同名冲突。1,240 个简中名称与原始键相同，可能是保留原名的专名。此版本未核对 NH、HT、JM 全站目录。
 
 | 来源 | 识别与输出 |
 | --- | --- |
@@ -27,6 +27,8 @@ python utd.py convert auto eh 日文
 ```json
 {
   "input": "日文",
+  "jmEntries": [],
+  "jmCount": 0,
   "status": "exact",
   "match": "exact",
   "count": 1,
@@ -83,7 +85,7 @@ WHERE a.term = ?1;
     python -m unittest -v
 
 Python 可复用 sqlite3.connect 后调用 utd.convert(db, source, target, text, limit=12)。
-JSON 输出 input 保留原文，count 为全部命中数，results 默认最多 12 项。结果中的 id 为 EH namespace:name，随上游重命名可能变化。
+JSON 输出 input 保留原文，count 为全部命中数，results 默认最多 12 项，指定 JM 为来源或目标时完整匹配不截断。结果中的 id 为 EH namespace:name，随上游重命名可能变化。
 en 为上游原始键，可能是罗马字或原名。cn、tw 为简繁显示名，可能与原文相同。切换 UI 语言不影响匹配。
 
 ## 解释返回值
@@ -105,3 +107,41 @@ en 为上游原始键，可能是罗马字或原名。cn、tw 为简繁显示名
 
 感谢 EhTagTranslation 全体编辑者 https://github.com/EhTagTranslation/Database 和 EhPanda-Team https://github.com/EhPanda-Team/ehpanda-tag-database 。本版抽取名称、清理格式、合并简繁、增加反向索引及规则映射。派生词库按 CC BY-NC-SA 3.0 CN 发布，见 LICENSE-data.md。发布时保留署名和许可证。
 TSCharacters.txt 来自 https://github.com/BYVoid/OpenCC/blob/master/data/dictionary/TSCharacters.txt ，Apache-2.0 见 LICENSE-opencc。代码的开源许可待仓库所有者指定。
+
+## JM 多对多词库
+
+v0.2.0 的 jm.json 是独立增量表。首次安装或从 0.1 升级均执行 `python restore.py`。SQLite 会合并 JM 数据；utd.jsonl 保持基础快照，直接用 JSON 的客户端要同时读取 jm.json。
+
+```sh
+python utd.py convert jm eh "tags:眼鏡"
+python utd.py convert eh jm "other:full color"
+python utd.py convert jm jm "剧情向"
+```
+
+使用 jmCount 和 jmEntries 读取完整的原词清单。每个 (namespace, name) 单独返回，保留 translations、sources 和所有关联 ids。同一原词的多条译名可以指向不同概念，同一译名也可匹配多个 JM 原词。查询以命名空间隔离，简繁折叠只用于比较。精确关联不设数量上限。results 和 count 仍按 UTD 概念统计。jm_only 表示已有 JM 原词但尚无对应 UTD 概念。translation 表示由译名推导的关联，candidate 仅为缺失映射时的搜索建议。片段提示不写入 jmEntries。
+
+### 数据范围及来源
+
+首批包含 83 个标签拼写和 4 个作者名。43 个原词通过译名或别名对齐，形成 75 条关系。44 个原词仅保存在 JM 表中。分类表包含客户端本地化和搜索词，不保证每个拼写均在 JM 站内存在。尚无独立作品和角色样本。直接访问 JM 首页返回 HTTP 403，未获取实时详情。
+
+- [Venera](https://github.com/venera-app/venera-configs/blob/main/jm.js) 和 [venera-jm](https://github.com/BB-CHICKEN/venera-jm) 的 JM 分类名称。
+- [Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) 的 JM 分类名称及 [详情样本词包](https://github.com/twobirdsfly/Hentai-Park/blob/main/assets/tag_translations/jm/zh-Hans.json)，后者标注 AGPL-3.0-only。jm.json 按条目记录源路径与 Git blob SHA。utd:alias 表示项目补充的译名候选。各来源保留原许可，基础词库的许可不覆盖其他来源。
+
+### 增量采集
+
+scrape_jm.py 支持本地 HTML 目录或每行一个公开详情 URL 的文本文件（18comic.vip 的 /album/数字 路径）。只解析标签区，不下载图片。在线模式每次请求间隔至少 3 秒，遇到访问错误停止。只导入有权使用的公开数据。请先检查生成的 JSONL，避免把错误页或私人数据提交到仓库。
+
+```sh
+python scrape_jm.py ./album-html > /tmp/jm-albums.jsonl
+python collect_jm.py /tmp/jm-albums.jsonl sample-2026-12
+python restore.py
+python -m unittest -v
+```
+
+也可以直接导入以下格式的 JSONL，每行一个对象。示例为合成数据。
+
+```json
+{"author":["示例作者"],"works":[{"name":"作品甲","translations":["译名一","译名二"]}],"actors":["角色甲"],"tags":["示例标签"]}
+```
+
+第二个参数为可公开的批次来源标识。导入会合并同一原词、译名的多个出处。更新数据后运行 python utd.py build 刷新发布清单，或仅更新 JM 时按 AGENTS.md 刷新校验值。
