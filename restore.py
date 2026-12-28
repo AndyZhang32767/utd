@@ -11,6 +11,8 @@ def restore():
     data=gzip.decompress(b''.join(p.read_bytes() for p in sorted((utd.ROOT/'snapshot').glob('utd.gz.*'))))
     if utd.digest(data)!=manifest['files']['utd.jsonl']:
         raise ValueError('Snapshot checksum mismatch')
+    if utd.digest(jm.ARTISTS.read_bytes())!=manifest['jm']['ja_artists_sha256']:
+        raise ValueError('Japanese artist snapshot checksum mismatch')
     with tempfile.TemporaryDirectory(dir=utd.OUT) as folder:
         tmp=Path(folder)/'utd.sqlite'
         db=sqlite3.connect(tmp)
@@ -25,11 +27,15 @@ def restore():
                 db.executemany('insert into alias values(?,?,?,?,?)',[(utd.norm(v),utd.fold(v),uid,s,v) for s,v in row['terms']])
             db.executescript(utd.INDEXES)
             jm.install(db,utd.fold)
+            jm.export(db,Path(folder)/'jm-projected.jsonl')
+            if 'jm-projected.jsonl' in manifest['files'] and utd.digest((Path(folder)/'jm-projected.jsonl').read_bytes())!=manifest['files']['jm-projected.jsonl']:
+                raise ValueError('JM projection checksum mismatch')
             if db.execute('pragma integrity_check').fetchone()[0]!='ok' or db.execute('select count(*) from concept').fetchone()[0]!=manifest['concepts']:
                 raise ValueError('Database failed integrity check')
         finally:
             db.close()
         (Path(folder)/'utd.jsonl').write_bytes(data)
+        (Path(folder)/'jm-projected.jsonl').replace(utd.OUT/'jm-projected.jsonl')
         tmp.replace(utd.DB)
         (Path(folder)/'utd.jsonl').replace(utd.OUT/'utd.jsonl')
     print('Restored',manifest['concepts'],'concepts. SQLite SHA256:',utd.digest(utd.DB.read_bytes()))

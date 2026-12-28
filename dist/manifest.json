@@ -18,6 +18,12 @@
       "sha256": "be5a0327b80ec49b2249381d5a7b3691cdd338830e74b0413297a7e4eff08392",
       "count": 45282,
       "revision": null
+    },
+    "ja.json": {
+      "url": "https://github.com/EhPanda-Team/ehpanda-tag-database/releases/latest/download/ja.json",
+      "sha256": "a7461052de44fbd8a9dfa8af506a8e13a2bde5e9476f92480bbd4bb5b989cefa",
+      "count": 46615,
+      "revision": null
     }
   },
   "concepts": 45284,
@@ -27,15 +33,57 @@
     "ht": 0
   },
   "files": {
-    "utd.sqlite": "f41ff0d7edbf477f972d3f1dbc6835940c26f4ff5ce9e357c8a8c08775348a22",
-    "utd.jsonl": "48c62277f8892aaaf17b0b5cc607b57b94851f97e94bd529143c0f7e9ddef906"
+    "utd.sqlite": "5323076d7bf6c76f027b02172bf809d192b34995cfdd9108212be36c1a66cbbb",
+    "utd.jsonl": "48c62277f8892aaaf17b0b5cc607b57b94851f97e94bd529143c0f7e9ddef906",
+    "jm-projected.jsonl": "78b16299eecd77f0095814a3984775bac7a211ec8ea06f54f67c245b55d2e413"
   },
   "jm": {
     "sha256": "107164f85882da625a29ae98d585103ac15724b8585429c2b2576b329bc0e1f8",
-    "terms": 87,
-    "linked": 43,
-    "links": 75,
-    "multi_concept": 31,
-    "multi_name": 24
+    "terms": 37062,
+    "linked": 37018,
+    "links": 37734,
+    "multi_concept": 700,
+    "multi_name": 9201,
+    "projection_rows": 41931,
+    "projected_names": 36998,
+    "projection_sources": {
+      "utd:projection:ja:ehpanda": 10984,
+      "utd:projection:ja:ehtag-original-kana": 2895,
+      "utd:projection:zh-CN": 14651,
+      "utd:projection:zh-TW": 13401
+    },
+    "projected_concepts": {
+      "artist": {
+        "total": 15920,
+        "mapped": 13879,
+        "missing": 2041
+      },
+      "character": {
+        "total": 10366,
+        "mapped": 10366,
+        "missing": 0
+      },
+      "female": {
+        "total": 613,
+        "mapped": 613,
+        "missing": 0
+      },
+      "male": {
+        "total": 575,
+        "mapped": 575,
+        "missing": 0
+      },
+      "other": {
+        "total": 62,
+        "mapped": 62,
+        "missing": 0
+      },
+      "parody": {
+        "total": 3035,
+        "mapped": 3035,
+        "missing": 0
+      }
+    },
+    "ja_artists_sha256": "e635aafa176df13ceea626dd7d4d2f4313e8849d83c93534b0719a7a8557a6fb"
   }
 }

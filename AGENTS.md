@@ -32,7 +32,7 @@ Python 入口为 utd.convert(db, source, target, text, limit=12)，db 为只读 
 
 ## 更新词库与发布
 
-普通改动先用快照做回归。仅在更新数据时运行 python utd.py build，或使用 python utd.py build --folder DIR 读取三份上游文件。检查新增、删除、缺译、歧义数、许可和人工覆盖是否仍然有效。修改版本号时同步代码和文档。先通过单元测试，再从根目录执行以下 Python 脚本更新分片。
+普通改动先用快照做回归。仅在更新数据时运行 python utd.py build，或使用 python utd.py build --folder DIR 读取四份上游文件（包括 ja.json）。检查新增、删除、缺译、歧义数、许可和人工覆盖是否仍然有效。修改版本号时同步代码和文档。日语快照及 JM 投影的字段、来源、摘要由构建流程维护，修改后同步 manifest。先通过单元测试，再从根目录执行以下 Python 脚本更新分片。
 
 ```python
 from pathlib import Path
@@ -50,7 +50,7 @@ for i, start in enumerate(range(0, len(data), 600000)):
 
 ## JM 增量数据维护
 
-- jm.json 与基础 JSONL 分开维护。采集只允许公开元数据，不保存页面、私人记录和凭据。分类检索词、真实详情、人工别名应写明各自来源。
+- jm.json 与基础 JSONL 分开维护。规则投影由 jm.projections 自动计算，不把规则投影冒充采集数据。女性、男性及 other 使用简中；作者优先 EhPanda 日语，缺译仅允许未加注释的原始假名名作为候选；角色及作品用两种中文字典名称。不得将未知作者名人工猜译为日语。采集只允许公开元数据，不保存页面、私人记录和凭据。分类检索词、真实详情、人工别名应写明各自来源。
 - 对齐键是命名空间和折叠后的译名；输出按原始拼写区分。不要强制一一映射。独立 JM 词条无 UTD ID 时仍须可查。精确命中不得截断，片段匹配不得入库。
 - 改动 jm.json 后运行 python restore.py 和 python -m unittest -v。只更新 JM 时在根目录运行以下代码刷新 dist/manifest.json，无须重打基础分片。
 
@@ -60,5 +60,10 @@ p = utd.OUT / "manifest.json"
 m = json.loads(p.read_text("utf8"))
 m["jm"] = jm.stats(sqlite3.connect(utd.DB))
 m["files"]["utd.sqlite"] = utd.digest(utd.DB.read_bytes())
+m["files"]["jm-projected.jsonl"] = utd.digest((utd.OUT / "jm-projected.jsonl").read_bytes())
 p.write_text(json.dumps(m, indent=2), "utf8")
 ```
+
+## v0.2.0 发布
+
+专用发布工作流使用离线 restore.py、完整测试及固定的仓库快照。不自动访问 JM，也不覆盖已有的 v0.2.0 Release。更新后若需再次发布，请使用新版本号。日语来源见 NOTICE-ja.md，派生词库许可证见 LICENSE-data.md。

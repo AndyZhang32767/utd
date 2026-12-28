@@ -1,0 +1,52 @@
+name: Publish UTD v0.2.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-0.2.0.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: utd-release-0.2.0
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify frozen snapshot
+        run: |
+          python restore.py
+          python -m unittest -v
+          python - <<'PY'
+          import json, sqlite3, utd
+          path = utd.OUT / 'manifest.json'
+          manifest = json.loads(path.read_text('utf8'))
+          assert manifest['version'] == '0.2.0'
+          assert sqlite3.connect(utd.DB).execute('pragma integrity_check').fetchone()[0] == 'ok'
+          manifest['files']['utd.sqlite'] = utd.digest(utd.DB.read_bytes())
+          path.write_text(json.dumps(manifest, indent=2) + '\n', 'utf8')
+          PY
+      - name: Prepare release assets
+        run: |
+          mkdir release
+          cp dist/utd.sqlite dist/manifest.json jm.json snapshot/ja-artists.json README.md AGENTS.md NOTICE-ja.md LICENSE-data.md LICENSE-opencc release/
+          gzip -n -c dist/utd.jsonl > release/utd.jsonl.gz
+          gzip -n -c dist/jm-projected.jsonl > release/jm-projected.jsonl.gz
+          (cd release && zip -q -9 ../utd-0.2.0.zip ./*)
+          mv utd-0.2.0.zip release/
+      - name: Publish release once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.2.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v0.2.0 already exists; not overwriting a published release."
+            exit 0
+          fi
+          gh release create v0.2.0 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "UTD v0.2.0" --notes "JM multilingual dictionary projection: simplified Chinese attributes, Japanese artist names, simplified and traditional character/work names. 45,284 concepts; 41,931 projection records; 37,062 distinct JM namespace/name pairs. Mappings are dictionary-derived, not verified JM inventory. See README and licenses for data coverage and provenance."

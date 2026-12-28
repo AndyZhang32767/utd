@@ -8,7 +8,8 @@ OUT = ROOT / 'dist'
 DB = OUT / 'utd.sqlite'
 PANDA = 'https://github.com/EhPanda-Team/ehpanda-tag-database/releases/latest/download/'
 SOURCES = {'db.text.json':'https://raw.githubusercontent.com/EhTagTranslation/DatabaseReleases/master/db.text.json',
-           'zh-Hans.json':PANDA+'zh-Hans.json','zh-Hant.json':PANDA+'zh-Hant.json'}
+           'zh-Hans.json':PANDA+'zh-Hans.json','zh-Hant.json':PANDA+'zh-Hant.json',
+           'ja.json':PANDA+'ja.json'}
 FOLD = {}
 for line in (ROOT/'TSCharacters.txt').read_text('utf8').splitlines():
     if line and not line.startswith('#') and '\t' in line:
@@ -68,7 +69,9 @@ INDEXES = """
     """
 
 def build(folder=None):
-    (eh,cn,tw),meta = load_sources(folder)
+    (eh,cn,tw,ja),meta = load_sources(folder)
+    artists={name:label for (ns,name),label in ja.items() if ns=='artist' and label}
+    jm.ARTISTS.write_text(json.dumps(artists,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n','utf8')
     OUT.mkdir(exist_ok=True)
     tmp = OUT/'build.tmp'
     tmp.unlink(missing_ok=True)
@@ -110,10 +113,11 @@ def build(folder=None):
     if con.execute('pragma integrity_check').fetchone()[0]!='ok':
         raise ValueError('bad database')
     stats['jm']=jm.stats(con)
+    jm.export(con,OUT/'jm-projected.jsonl')
     con.close()
     tmp.replace(DB)
     (OUT/'utd.jsonl.tmp').replace(OUT/'utd.jsonl')
-    stats['files']={p.name:digest(p.read_bytes()) for p in (DB,OUT/'utd.jsonl')}
+    stats['files']={p.name:digest(p.read_bytes()) for p in (DB,OUT/'utd.jsonl',OUT/'jm-projected.jsonl')}
     (OUT/'manifest.json').write_text(json.dumps(stats,indent=2),'utf8')
     print(stats)
 
@@ -124,7 +128,7 @@ def convert(db,source,target,text,limit=12):
     if not sep:
         ns,value='',ns
     ns=norm(ns)
-    if source=='jm':
+    if source in ('jm','auto'):
         ns=JM.get(ns,ns)
     if source=='ht' and ns=='series':
         ns='parody'
@@ -177,12 +181,12 @@ def convert(db,source,target,text,limit=12):
     for uid in sorted(matches)[:None if (source=="jm" or target=="jm") and mode!="partial" else limit]:
         n,en,cn,tw=db.execute('select ns,en,cn,tw from concept where id=?',(uid,)).fetchone()
         outputs=[]
-        for a,b,k in db.execute('select ns,name,kind from native where site=? and id=?',(target,uid)):
+        for a,b,k in db.execute("select ns,name,kind from native where site=? and id=? order by case kind when 'reviewed' then 0 when 'translation' then 1 when 'source' then 2 else 3 end, ns,name",(target,uid)):
             count=db.execute('select count(distinct id) from native where site=? and ns=? and name=?',(target,a,b)).fetchone()[0]
             outputs.append(dict(namespace=a,name=b,kind=k,lossy=count>1))
         if not outputs and target=='jm' and n in {'artist','character','parody'}|FLAT:
             outputs=[dict(namespace='tag' if n in FLAT else n,name=v,kind='candidate')
-                     for v in dict.fromkeys([tw,cn,en]) if v]
+                     for v in dict.fromkeys([en] if n=='artist' else [tw,cn,en]) if v]
         results.append(dict(id=uid,labels={'en':en,'zh-CN':cn,'zh-TW':tw},targets=outputs))
     status='unknown' if not matches else 'ambiguous' if len(matches)>1 else mode
     if results and not results[0]['targets'] and len(matches)==1:
