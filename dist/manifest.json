@@ -1,0 +1,33 @@
+{
+  "version": "0.1.0",
+  "sources": {
+    "db.text.json": {
+      "url": "https://raw.githubusercontent.com/EhTagTranslation/DatabaseReleases/master/db.text.json",
+      "sha256": "25f28c8872084049586f92085ba1c5f22382b824c5cb101d7d560a0d4d575138",
+      "count": 45284,
+      "revision": "31ce26043524124d9d4617ec5ca90cc8701be13f"
+    },
+    "zh-Hans.json": {
+      "url": "https://github.com/EhPanda-Team/ehpanda-tag-database/releases/latest/download/zh-Hans.json",
+      "sha256": "fec98184464872e73280dcbad3a195b9bbac50a2f17e41dd1668d28112ebc49b",
+      "count": 45282,
+      "revision": null
+    },
+    "zh-Hant.json": {
+      "url": "https://github.com/EhPanda-Team/ehpanda-tag-database/releases/latest/download/zh-Hant.json",
+      "sha256": "be5a0327b80ec49b2249381d5a7b3691cdd338830e74b0413297a7e4eff08392",
+      "count": 45282,
+      "revision": null
+    }
+  },
+  "concepts": 45284,
+  "missing_tw": 0,
+  "collisions": {
+    "nh": 489,
+    "ht": 0
+  },
+  "files": {
+    "utd.sqlite": "1bd0bf101108e76e101c1e84cb4eb653304bf31e0ec953129e3208cf079f2b5d",
+    "utd.jsonl": "48c62277f8892aaaf17b0b5cc607b57b94851f97e94bd529143c0f7e9ddef906"
+  }
+}

@@ -1,3 +1,5 @@
 __pycache__/
 *.tmp
 .venv/
+dist/utd.jsonl
+dist/utd.sqlite

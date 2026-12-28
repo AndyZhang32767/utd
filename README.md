@@ -1,0 +1,107 @@
+# Universal Tag Database (UTD)
+
+UTD 为多站点漫画客户端提供离线标签翻译与查询。输入英文原始键、简体中文、繁體中文或别名，UTD 会找出对应概念，再给出目标站点的标签候选。它可以独立运行，也能由 EH Web 的 Provider 调用。词库仅包含标签元数据，可能含成人向词汇。
+
+**v0.1.0** 合并了 EhTagTranslation 和 EhPanda 的 45,284 个概念。NH、HT 各生成 45,273 条规则映射。NH 有 489 组同名冲突。1,240 个简中名称与原始键相同，可能是保留原名的专名。此版本未核对 NH、HT、JM 全站目录。
+
+| 来源 | 识别与输出 |
+| --- | --- |
+| EH / EX | 共用带命名空间的原始键 |
+| NH | 通用属性合并为 tag，反查可能有多个候选 |
+| HT | 保留 female 和 male，兼容 series 输入 |
+| JM | 识别作者、作品、角色和普通标签，返回原文与翻译候选供确认 |
+
+## 快速开始
+
+需要 Python 3.10 或更高版本，仅使用标准库。首次克隆后先运行 restore.py。它从仓库内的压缩分片离线恢复数据库，并校验 JSONL 摘要。Windows 可将 python 换成 py -3。
+
+```sh
+git clone https://github.com/AndyZhang32767/utd.git
+cd utd
+python restore.py
+python utd.py convert auto eh 日文
+```
+
+对应输出如下。
+
+```json
+{
+  "input": "日文",
+  "status": "exact",
+  "match": "exact",
+  "count": 1,
+  "results": [{
+    "id": "language:japanese",
+    "labels": {"en":"japanese","zh-CN":"日语","zh-TW":"日語"},
+    "targets": [{"namespace":"language","name":"japanese","kind":"source","lossy":false}]
+  }]
+}
+```
+
+## Python 调用
+
+在仓库根目录运行，或把仓库根目录加入 Python 模块搜索路径。
+
+```python
+import sqlite3
+import utd
+
+db = sqlite3.connect(utd.DB.as_uri() + "?mode=ro", uri=True)
+try:
+    hit = utd.convert(db, "jm", "ht", "works:海賊王")
+    for item in hit["results"]:
+        print(hit["status"], item["id"], item["targets"])
+finally:
+    db.close()
+```
+
+## Rust / SQLite 接入
+
+可直接读取 dist/utd.sqlite。下面是使用参数绑定的精确匹配示例。将 ?1 绑定到规范化后的输入，?2 绑定到 nh 或 ht。EX 使用 eh。完整的简繁回退、歧义和 JM 候选逻辑见 utd.convert。
+
+```sql
+SELECT DISTINCT c.id, c.cn, c.tw, n.ns, n.name, n.kind
+FROM alias AS a
+JOIN concept AS c ON c.id = a.id
+LEFT JOIN native AS n ON n.id = c.id AND n.site = ?2
+WHERE a.term = ?1;
+```
+
+客户端应保存原始标签和概念 ID。只在用户确认后使用近似或有歧义的结果。插件负责将目标名称转换为站点查询语法。UTD 无需 API Key，不提供 HTTP 服务。
+
+## 命令行参数
+
+`python utd.py convert <source> <target> "<tag>"` 每次处理一个标签。source 支持 auto、eh、ex、nh、ht、jm，target 支持上述具体站点。带空格的名称请加引号。
+
+
+    python utd.py convert eh nh 'language:japanese$'
+    python utd.py convert nh ht 'parody:one piece'
+    python utd.py convert ht eh 'series:one piece'
+    python utd.py convert jm nh 'actors:愛丽絲'
+    python utd.py convert jm ht 'works:one 海賊'
+    python utd.py convert jm eh 'author:2L可乐'
+    python -m unittest -v
+
+Python 可复用 sqlite3.connect 后调用 utd.convert(db, source, target, text, limit=12)。
+JSON 输出 input 保留原文，count 为全部命中数，results 默认最多 12 项。结果中的 id 为 EH namespace:name，随上游重命名可能变化。
+en 为上游原始键，可能是罗马字或原名。cn、tw 为简繁显示名，可能与原文相同。切换 UI 语言不影响匹配。
+
+## 解释返回值
+
+- status 表示来源识别状态。exact 表示唯一原文或别名匹配，variant 为按字简繁折叠，partial 为片段匹配，ambiguous 为多候选，unknown 保留原输入，unsupported 为目标没有映射。match 记录消歧前的匹配方式。禁止将多候选首项当成唯一结果。
+- targets 使用 dev-v2 插件的逻辑命名空间和原始名称。source 表示 EH 原始键，EX 复用 EH。projected 是依据插件规则生成的 NH/HT 候选，尚未核实目标站实际收录或 ID。reviewed 为人工维护的原生映射。candidate 为 JM 检索建议。lossy 为真时反向可能无法恢复原命名空间。
+- NH 合并属性至 tag，HT 保留 female、male，其余属性映射到 tag，series 输入兼容 parody。reclass 仅在 EH 使用。不能从无类型标签推断唯一属性。标签存在性、站点搜索语法由插件确认。
+- JM 输入支持 author、works、actors、tags。原文精确匹配优先，再尝试简繁字符归一和片段交集。仅将片段用于提示，用户确认后再搜索。缺译时可使用原始键。OpenCC 单字折叠不处理所有地域用词和日文异体。同名角色需要作品上下文或人工审核。当前无独立 JM 全站词表。
+- SQLite 表 concept(id,ns,en,cn,tw)、alias(term,folded,id,source,original)、native(site,ns,name,id,kind)。通过 id 连接。JSONL 每行包含 id、labels、terms 和 native，terms 每项为来源和名称，native 每项为站点、命名空间、名称及映射种类。不要按标签文本单列去重。
+
+## 更新和审校
+
+    python utd.py build
+    python utd.py build --folder /path/to/snapshots
+
+以上分别用于在线更新或离线重建。离线目录包含 manifest 所列三个原文件。按 namespace 和原始键取并集，简中优先 EhTagTranslation，繁中用 EhPanda。异名保留为反查记录。overrides.json 用于人工修订，键为 UTD id，支持 zh-CN、zh-TW、aliases 字符串数组和 native 三元组数组，如 [["jm","parody","已核实的作品名"]]。同站人工记录覆盖推导值。首次补齐两条繁中仅为字形转换。上游变化后请检查修订项及数量。手动运行 Actions 会联网重建并上传构建产物，不自动提交或发布。
+
+## 数据署名
+
+感谢 EhTagTranslation 全体编辑者 https://github.com/EhTagTranslation/Database 和 EhPanda-Team https://github.com/EhPanda-Team/ehpanda-tag-database 。本版抽取名称、清理格式、合并简繁、增加反向索引及规则映射。派生词库按 CC BY-NC-SA 3.0 CN 发布，见 LICENSE-data.md。发布时保留署名和许可证。
+TSCharacters.txt 来自 https://github.com/BYVoid/OpenCC/blob/master/data/dictionary/TSCharacters.txt ，Apache-2.0 见 LICENSE-opencc。代码的开源许可待仓库所有者指定。
