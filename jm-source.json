@@ -1,0 +1,20 @@
+{
+  "project": "EH/JM Heat Harvester",
+  "author": "SHUIZHILANLL",
+  "repository": "https://github.com/SHUIZHILANLL/eh-jm-heat-harvester",
+  "release": "https://github.com/SHUIZHILANLL/eh-jm-heat-harvester/releases/tag/data-2026-12-14",
+  "license": "CC-BY-NC-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "assets": {
+    "jm_tags.csv.gz": {
+      "url": "https://github.com/SHUIZHILANLL/eh-jm-heat-harvester/releases/download/data-2026-12-14/jm_tags.csv.gz",
+      "sha256": "371c9cf046f53770f3a96c3535f36b478e67a339d968bedf2dacacd8017c9ff0"
+    },
+    "jm_album.csv.gz": {
+      "url": "https://github.com/SHUIZHILANLL/eh-jm-heat-harvester/releases/download/data-2026-12-14/jm_album.csv.gz",
+      "sha256": "0806b341b86e79fc3854994cbebb7cf9af9b152ae10e67b516a958409e41c8c6"
+    }
+  },
+  "counts": {"tags": 69641, "albums": 292458},
+  "changes": "Extract original tag spellings with album counts and deduplicated comma-separated author names with album counts; omit titles, URLs and all other metadata. Crosswalk uses existing UTD aliases and may be ambiguous."
+}

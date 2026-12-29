@@ -1,4 +1,4 @@
-"""Universal Tag Database 0.2.0 | Python 3.10+"""
+"""Universal Tag Database 0.3.0 | Python 3.10+"""
 import jm
 import argparse, hashlib, json, re, sqlite3, unicodedata, urllib.request
 from pathlib import Path
@@ -107,17 +107,17 @@ def build(folder=None):
         raise ValueError('Unknown override keys: '+str(set(overrides)-seen))
     con.executescript(INDEXES)
     jm.install(con,fold)
-    stats = dict(version='0.2.0',sources=meta,concepts=len(keys),
+    stats = dict(version='0.3.0',sources=meta,concepts=len(keys),
                  missing_tw=con.execute('select count(*) from concept where tw is null').fetchone()[0],
                  collisions={s:con.execute('select count(*) from (select ns,name from native where site=? group by ns,name having count(distinct id)>1)',(s,)).fetchone()[0] for s in ('nh','ht')})
     if con.execute('pragma integrity_check').fetchone()[0]!='ok':
         raise ValueError('bad database')
     stats['jm']=jm.stats(con)
-    jm.export(con,OUT/'jm-projected.jsonl')
+    jm.export(con,OUT/'jm-observed.jsonl')
     con.close()
     tmp.replace(DB)
     (OUT/'utd.jsonl.tmp').replace(OUT/'utd.jsonl')
-    stats['files']={p.name:digest(p.read_bytes()) for p in (DB,OUT/'utd.jsonl',OUT/'jm-projected.jsonl')}
+    stats['files']={p.name:digest(p.read_bytes()) for p in (DB,OUT/'utd.jsonl',OUT/'jm-observed.jsonl')}
     (OUT/'manifest.json').write_text(json.dumps(stats,indent=2),'utf8')
     print(stats)
 
@@ -184,9 +184,6 @@ def convert(db,source,target,text,limit=12):
         for a,b,k in db.execute("select ns,name,kind from native where site=? and id=? order by case kind when 'reviewed' then 0 when 'translation' then 1 when 'source' then 2 else 3 end, ns,name",(target,uid)):
             count=db.execute('select count(distinct id) from native where site=? and ns=? and name=?',(target,a,b)).fetchone()[0]
             outputs.append(dict(namespace=a,name=b,kind=k,lossy=count>1))
-        if not outputs and target=='jm' and n in {'artist','character','parody'}|FLAT:
-            outputs=[dict(namespace='tag' if n in FLAT else n,name=v,kind='candidate')
-                     for v in dict.fromkeys([en] if n=='artist' else [tw,cn,en]) if v]
         results.append(dict(id=uid,labels={'en':en,'zh-CN':cn,'zh-TW':tw},targets=outputs))
     status='unknown' if not matches else 'ambiguous' if len(matches)>1 else mode
     if results and not results[0]['targets'] and len(matches)==1:

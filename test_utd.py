@@ -13,9 +13,9 @@ class Tests(unittest.TestCase):
             self.assertEqual(r['status'],'exact')
             self.assertEqual(r['results'][0]['targets'][0]['name'],'japanese')
     def test_jm(self):
-        for term,uid in [('actors:愛丽絲','character:alice'),('works:海賊王','parody:one piece'),('author:2L可乐','artist:2l cola')]:
+        for term in ('works:龍王的工作','works:龙王的工作'):
             r=self.query('jm','eh',term)
-            self.assertIn(uid,[v['id'] for v in r['results']])
+            self.assertIn('parody:ryuuou no oshigoto',[v['id'] for v in r['results']])
             self.assertEqual(r['input'],term)
     def test_partial(self):
         r=self.query('jm','nh','works:one 海賊')
@@ -28,32 +28,27 @@ class Tests(unittest.TestCase):
         r=self.query('nh','eh','tag:'+name)
         self.assertEqual(r['status'],'ambiguous')
         self.assertTrue(self.query('eh','nh',r['results'][0]['id'])['results'][0]['targets'][0]['lossy'])
-    def test_projected_works(self):
-        r=self.query('ht','jm','series:one piece')
+    def test_observed_works(self):
+        r=self.query('auto','jm','龙王的工作！')
         targets=r['results'][0]['targets']
-        self.assertEqual({t['name'] for t in targets},{'海贼王','海賊王'})
-        self.assertTrue(all(t['kind']=='projected' for t in targets))
+        self.assertEqual({t['name'] for t in targets},{'龙王的工作','龍王的工作'})
+        self.assertTrue(all(t['kind']=='translation' for t in targets))
         self.assertEqual(r['jmCount'],2)
-    def test_projection_coverage(self):
-        # Every requested Chinese name has a mapping in the correct namespace.
-        rules=[(n,'cn','zh-CN','tag') for n in ('female','male','other')]
-        rules += [(n,c,l,n) for n in ('character','parody') for c,l in [('cn','zh-CN'),('tw','zh-TW')]]
-        for ns,col,lang,target in rules:
-            missing=self.db.execute(f"""select count(*) from concept c where c.ns=? and c.{col} is not null
-                and not exists(select 1 from jm_projection p where p.id=c.id and p.ns=? and p.name=c.{col} and p.language=?)""",(ns,target,lang)).fetchone()[0]
-            self.assertEqual(missing,0,(ns,col))
-        self.assertEqual(self.db.execute("select count(*) from jm_projection where ns='artist' and language!='ja'").fetchone()[0],0)
+    def test_chinese_single(self):
+        r=self.query('eh','jm','language:chinese')
+        names={t['name'] for t in r['results'][0]['targets']}
+        self.assertEqual(names,{'中文'})
+        self.assertTrue(all(t['namespace']=='tag' for t in r['results'][0]['targets']))
+        self.assertIn('language:chinese',{v['id'] for v in self.query('jm','eh','tags:中文')['results']})
+    def test_observed_integrity(self):
+        m=json.loads((utd.OUT/'manifest.json').read_text())['jm']
+        self.assertEqual(self.db.execute("select count(*) from jm_observed where ns='tag'").fetchone()[0],m['observed_tags'])
+        self.assertEqual(self.db.execute("select count(*) from jm_observed where ns='artist'").fetchone()[0],m['observed_artists'])
+        self.assertFalse(self.db.execute("select 1 from native where site='jm' and kind in ('projected','candidate') limit 1").fetchone())
+        self.assertFalse(self.db.execute("""select 1 from native n where n.site='jm' and not exists
+            (select 1 from jm_observed o where o.name=n.name and o.ns=case when n.ns='artist' then 'artist' else 'tag' end)
+            limit 1""").fetchone())
         self.assertFalse(self.db.execute("select 1 from native where site='jm' group by ns,name,id having count(*)>1 limit 1").fetchone())
-    def test_artist_source(self):
-        import jm
-        a=json.loads(jm.ARTISTS.read_text('utf8'))
-        for key,label in self.db.execute("select c.en,p.name from jm_projection p join concept c on c.id=p.id where p.source='utd:projection:ja:ehpanda'"):
-            self.assertEqual(a[key],label)
-        key,label=self.db.execute("select c.en,p.name from jm_projection p join concept c on c.id=p.id where p.source='utd:projection:ja:ehtag-original-kana' limit 1").fetchone()
-        hit=self.query('eh','jm','artist:'+key)
-        self.assertIn(label,{t['name'] for r in hit['results'] for t in r['targets']})
-        key=self.db.execute("select c.en from concept c where c.ns='artist' and not exists(select 1 from native n where n.id=c.id and n.site='jm') limit 1").fetchone()[0]
-        self.assertEqual(self.query('eh','jm','artist:'+key)['results'][0]['targets'],[dict(namespace='artist',name=key,kind='candidate')])
     def test_alias(self):
         self.assertEqual(self.query('auto','ht','日文')['results'][0]['id'],'language:japanese')
     def test_integrity(self):

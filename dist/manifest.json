@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "sources": {
     "db.text.json": {
       "url": "https://raw.githubusercontent.com/EhTagTranslation/DatabaseReleases/master/db.text.json",
@@ -33,57 +33,42 @@
     "ht": 0
   },
   "files": {
-    "utd.sqlite": "5323076d7bf6c76f027b02172bf809d192b34995cfdd9108212be36c1a66cbbb",
+    "utd.sqlite": "1dab9cd00b76a53a9157016e2c4bcc024d45e7a5fbc9e51202d445932f0aa160",
     "utd.jsonl": "48c62277f8892aaaf17b0b5cc607b57b94851f97e94bd529143c0f7e9ddef906",
-    "jm-projected.jsonl": "78b16299eecd77f0095814a3984775bac7a211ec8ea06f54f67c245b55d2e413"
+    "jm-observed.jsonl": "c5c4be66e1371ad1f8d363b3aee4e7ab6b9eb260f14014438eddb5c00d01e9ce"
   },
   "jm": {
-    "sha256": "107164f85882da625a29ae98d585103ac15724b8585429c2b2576b329bc0e1f8",
-    "terms": 37062,
-    "linked": 37018,
-    "links": 37734,
-    "multi_concept": 700,
-    "multi_name": 9201,
-    "projection_rows": 41931,
-    "projected_names": 36998,
-    "projection_sources": {
-      "utd:projection:ja:ehpanda": 10984,
-      "utd:projection:ja:ehtag-original-kana": 2895,
-      "utd:projection:zh-CN": 14651,
-      "utd:projection:zh-TW": 13401
+    "source": {
+      "project": "EH/JM Heat Harvester",
+      "author": "SHUIZHILANLL",
+      "repository": "https://github.com/SHUIZHILANLL/eh-jm-heat-harvester",
+      "release": "https://github.com/SHUIZHILANLL/eh-jm-heat-harvester/releases/tag/data-2026-12-14",
+      "license": "CC-BY-NC-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "assets": {
+        "jm_tags.csv.gz": {
+          "url": "https://github.com/SHUIZHILANLL/eh-jm-heat-harvester/releases/download/data-2026-12-14/jm_tags.csv.gz",
+          "sha256": "371c9cf046f53770f3a96c3535f36b478e67a339d968bedf2dacacd8017c9ff0"
+        },
+        "jm_album.csv.gz": {
+          "url": "https://github.com/SHUIZHILANLL/eh-jm-heat-harvester/releases/download/data-2026-12-14/jm_album.csv.gz",
+          "sha256": "0806b341b86e79fc3854994cbebb7cf9af9b152ae10e67b516a958409e41c8c6"
+        }
+      },
+      "counts": {
+        "tags": 69641,
+        "albums": 292458
+      },
+      "changes": "Extract original tag spellings with album counts and deduplicated comma-separated author names with album counts; omit titles, URLs and all other metadata. Crosswalk uses existing UTD aliases and may be ambiguous."
     },
-    "projected_concepts": {
-      "artist": {
-        "total": 15920,
-        "mapped": 13879,
-        "missing": 2041
-      },
-      "character": {
-        "total": 10366,
-        "mapped": 10366,
-        "missing": 0
-      },
-      "female": {
-        "total": 613,
-        "mapped": 613,
-        "missing": 0
-      },
-      "male": {
-        "total": 575,
-        "mapped": 575,
-        "missing": 0
-      },
-      "other": {
-        "total": 62,
-        "mapped": 62,
-        "missing": 0
-      },
-      "parody": {
-        "total": 3035,
-        "mapped": 3035,
-        "missing": 0
-      }
-    },
-    "ja_artists_sha256": "e635aafa176df13ceea626dd7d4d2f4313e8849d83c93534b0719a7a8557a6fb"
+    "snapshot_sha256": "70a4e5106ac058b5668226ae33a3cbe89d9020b8af771d4176207896df5c878d",
+    "ja_artists_sha256": "e635aafa176df13ceea626dd7d4d2f4313e8849d83c93534b0719a7a8557a6fb",
+    "observed_tags": 69637,
+    "observed_artists": 18203,
+    "terms": 87896,
+    "linked": 8104,
+    "links": 8697,
+    "multi_concept": 573,
+    "multi_name": 904
   }
 }

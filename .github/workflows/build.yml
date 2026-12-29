@@ -19,5 +19,9 @@ jobs:
           path: |
             dist/
             README.md
-            jm.json
+            jm-source.json
+            NOTICE-JM.md
+            LICENSE-JM.md
+            NOTICE-ja.md
+            LICENSE-opencc
             LICENSE-data.md

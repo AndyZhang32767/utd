@@ -1,0 +1,52 @@
+name: Publish UTD v0.3.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-0.3.0.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: utd-release-0.3.0
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify frozen snapshot
+        run: |
+          python restore.py
+          python -m unittest -v
+          python - <<'PY'
+          import json, sqlite3, utd
+          path = utd.OUT / 'manifest.json'
+          manifest = json.loads(path.read_text('utf8'))
+          assert manifest['version'] == '0.3.0'
+          assert sqlite3.connect(utd.DB).execute('pragma integrity_check').fetchone()[0] == 'ok'
+          manifest['files']['utd.sqlite'] = utd.digest(utd.DB.read_bytes())
+          path.write_text(json.dumps(manifest, indent=2) + '\n', 'utf8')
+          PY
+      - name: Prepare release assets
+        run: |
+          mkdir release
+          cp dist/utd.sqlite dist/manifest.json jm-source.json NOTICE-JM.md LICENSE-JM.md snapshot/ja-artists.json README.md AGENTS.md NOTICE-ja.md LICENSE-data.md LICENSE-opencc release/
+          gzip -n -c dist/utd.jsonl > release/utd.jsonl.gz
+          gzip -n -c dist/jm-observed.jsonl > release/jm-observed.jsonl.gz
+          (cd release && zip -q -9 ../utd-0.3.0.zip ./*)
+          mv utd-0.3.0.zip release/
+      - name: Publish release once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.3.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v0.3.0 already exists; not overwriting a published release."
+            exit 0
+          fi
+          gh release create v0.3.0 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "UTD v0.3.0" --notes "Replace synthetic JM projections with the verified EH/JM Heat Harvester data-2026-12-14 snapshot. 69,637 non-empty observed tag names and 18,203 author names; automatic many-to-many crosswalk, not full site coverage. JM derived data and combined SQLite: CC BY-NC-SA 4.0. See NOTICE-JM.md, LICENSE-JM.md, jm-source.json and the existing base data notices."
