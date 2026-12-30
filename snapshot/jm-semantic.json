@@ -2,7 +2,10 @@
   "model": "gemini-embedding-2",
   "output_dimensions": 768,
   "prompt_prefix": "task: sentence similarity | query: ",
-  "threshold": 0.954,
+  "thresholds": {
+    "tag": 0.954,
+    "parody": 0.94828
+  },
   "snapshot_sha256": "70a4e5106ac058b5668226ae33a3cbe89d9020b8af771d4176207896df5c878d",
   "utd_snapshot_sha256": "48c62277f8892aaaf17b0b5cc607b57b94851f97e94bd529143c0f7e9ddef906",
   "review_file": "jm-semantic-review.jsonl",
@@ -25,12 +28,12 @@
       "source_tags": 69637,
       "existing_exact_associations": 589,
       "existing_exact_names": 589,
-      "new_associations": 1297,
+      "new_associations": 1541,
       "exact_semantic_candidates": 587,
       "review_candidates": 0,
       "review_names": 0,
-      "unmatched_names": 67778,
-      "utd_concepts_covered": 912,
+      "unmatched_names": 67558,
+      "utd_concepts_covered": 970,
       "utd_concepts_total": 3035
     }
   },
@@ -218,6 +221,34 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "(ふらいんぐうぃっち)",
+      "id": "parody:flying witch",
+      "namespace": "parody",
+      "score": 0.9492985010147095,
+      "evidence": {
+        "matched_alias_form": "飛翔的魔女",
+        "compared_jm_form": "(ふらいんぐうぃっち)",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "(まおゆう魔王勇者)",
+      "id": "parody:maoyuu maou yuusha",
+      "namespace": "parody",
+      "score": 0.9522054195404053,
+      "evidence": {
+        "matched_alias_form": "maoyuu maou yuusha",
+        "compared_jm_form": "(まおゆう魔王勇者)",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "(アイドルマスター",
       "id": "parody:the idolmaster",
       "namespace": "parody",
@@ -246,6 +277,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "(アリア)",
+      "id": "parody:aria",
+      "namespace": "parody",
+      "score": 0.9490489959716797,
+      "evidence": {
+        "matched_alias_form": "aria",
+        "compared_jm_form": "(アリア)",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "(ウルトラマン)",
       "id": "parody:ultraman",
       "namespace": "parody",
@@ -253,6 +298,34 @@
       "evidence": {
         "matched_alias_form": "ultraman",
         "compared_jm_form": "(ウルトラマン)",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "(オリジナル)",
+      "id": "parody:original",
+      "namespace": "parody",
+      "score": 0.9520100355148315,
+      "evidence": {
+        "matched_alias_form": "original",
+        "compared_jm_form": "(オリジナル)",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "(オリジナ",
+      "id": "parody:original",
+      "namespace": "parody",
+      "score": 0.9514749050140381,
+      "evidence": {
+        "matched_alias_form": "original",
+        "compared_jm_form": "(オリジナ",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -330,6 +403,34 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "(グランブルーファンタジー)",
+      "id": "parody:granblue fantasy",
+      "namespace": "parody",
+      "score": 0.9538730382919312,
+      "evidence": {
+        "matched_alias_form": "granblue fantasy",
+        "compared_jm_form": "(グランブルーファンタジー)",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "(ジョジョの奇妙な冒険",
+      "id": "parody:jojos bizarre adventure",
+      "namespace": "parody",
+      "score": 0.9501433372497559,
+      "evidence": {
+        "matched_alias_form": "jojos bizarre adventure",
+        "compared_jm_form": "(ジョジョの奇妙な冒険",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "(ジョーカー・ゲーム)",
       "id": "parody:joker game",
       "namespace": "parody",
@@ -379,6 +480,20 @@
       "evidence": {
         "matched_alias_form": "smile precure",
         "compared_jm_form": "(スマイルプリキュア",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "(ダンジョンに出會い",
+      "id": "parody:dungeon ni deai o motomeru no wa machigatteiru darou ka",
+      "namespace": "parody",
+      "score": 0.9525364637374878,
+      "evidence": {
+        "matched_alias_form": "dungeon ni deai o motomeru no wa machigatteiru darou ka",
+        "compared_jm_form": "(ダンジョンに出會い",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -456,6 +571,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "(俺の妹がこんなに可",
+      "id": "parody:ore no imouto ga konna ni kawaii wake ga nai",
+      "namespace": "parody",
+      "score": 0.9486995935440063,
+      "evidence": {
+        "matched_alias_form": "我的妹妹不可能那么可爱",
+        "compared_jm_form": "(俺の妹がこんなに可",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "(俺の妹がこんなに可愛いわけがない)",
       "id": "parody:ore no imouto ga konna ni kawaii wake ga nai",
       "namespace": "parody",
@@ -494,6 +623,34 @@
             "text": "偶像大師"
           }
         ],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "(僕のヒーローアカデミア",
+      "id": "parody:my hero academia",
+      "namespace": "parody",
+      "score": 0.9519608616828918,
+      "evidence": {
+        "matched_alias_form": "my hero academia",
+        "compared_jm_form": "(僕のヒーローアカデミア",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "(僕は友達が少ない)",
+      "id": "parody:boku wa tomodachi ga sukunai",
+      "namespace": "parody",
+      "score": 0.9510798454284668,
+      "evidence": {
+        "matched_alias_form": "boku wa tomodachi ga sukunai",
+        "compared_jm_form": "(僕は友達が少ない)",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
         "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
@@ -552,6 +709,34 @@
             "text": "化物語"
           }
         ],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "(対魔忍アサギ)",
+      "id": "parody:taimanin asagi",
+      "namespace": "parody",
+      "score": 0.953439474105835,
+      "evidence": {
+        "matched_alias_form": "對魔忍阿莎姬",
+        "compared_jm_form": "(対魔忍アサギ)",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "(対魔忍ユキカゼ",
+      "id": "parody:taimanin yukikaze",
+      "namespace": "parody",
+      "score": 0.9525601267814636,
+      "evidence": {
+        "matched_alias_form": "对魔忍雪风",
+        "compared_jm_form": "(対魔忍ユキカゼ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
         "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
@@ -667,6 +852,34 @@
             "text": "真·三國無雙"
           }
         ],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "(美少女戦士セーラ",
+      "id": "parody:sailor moon",
+      "namespace": "parody",
+      "score": 0.9487968683242798,
+      "evidence": {
+        "matched_alias_form": "美少女戰士",
+        "compared_jm_form": "(美少女戦士セーラ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "(美少女戦士セーラームーン",
+      "id": "parody:sailor moon",
+      "namespace": "parody",
+      "score": 0.9529241919517517,
+      "evidence": {
+        "matched_alias_form": "美少女戰士",
+        "compared_jm_form": "(美少女戦士セーラームーン",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
         "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
@@ -788,6 +1001,20 @@
             "text": "saki"
           }
         ],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "-ナルト",
+      "id": "parody:naruto",
+      "namespace": "parody",
+      "score": 0.9539414644241333,
+      "evidence": {
+        "matched_alias_form": "naruto",
+        "compared_jm_form": "-ナルト",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
         "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
@@ -1843,6 +2070,48 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "Fate/kaleid",
+      "id": "parody:fate kaleid liner prisma illya",
+      "namespace": "parody",
+      "score": 0.9483234286308289,
+      "evidence": {
+        "matched_alias_form": "fate kaleid liner prisma illya",
+        "compared_jm_form": "fate/kaleid",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "Fate/stay",
+      "id": "parody:fate stay night",
+      "namespace": "parody",
+      "score": 0.9498701095581055,
+      "evidence": {
+        "matched_alias_form": "fate/stay night",
+        "compared_jm_form": "fate/stay",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "FateGrand",
+      "id": "parody:fate grand order",
+      "namespace": "parody",
+      "score": 0.9523837566375732,
+      "evidence": {
+        "matched_alias_form": "fate grand order",
+        "compared_jm_form": "fategrand",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "Fate／Grand",
       "id": "parody:fate grand order",
       "namespace": "parody",
@@ -1890,6 +2159,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "Fate／Stay",
+      "id": "parody:fate stay night",
+      "namespace": "parody",
+      "score": 0.9498701095581055,
+      "evidence": {
+        "matched_alias_form": "fate/stay night",
+        "compared_jm_form": "fate/stay",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "Fate／Stay_Night",
       "id": "parody:fate stay night",
       "namespace": "parody",
@@ -1918,6 +2201,20 @@
             "text": "Fate/stay night"
           }
         ],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "Fate／stay",
+      "id": "parody:fate stay night",
+      "namespace": "parody",
+      "score": 0.9498701095581055,
+      "evidence": {
+        "matched_alias_form": "fate/stay night",
+        "compared_jm_form": "fate/stay",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
         "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
@@ -1985,6 +2282,22 @@
           }
         ],
         "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "Frozen",
+      "id": "parody:freezing",
+      "namespace": "parody",
+      "score": 0.951630711555481,
+      "evidence": {
+        "matched_alias_form": "freezing",
+        "compared_jm_form": "frozen",
+        "normalized_alias_concepts": [
+          "parody:frozen"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -2135,6 +2448,36 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "GUNDAM",
+      "id": "parody:mobile suit gundam",
+      "namespace": "parody",
+      "score": 0.953370988368988,
+      "evidence": {
+        "matched_alias_form": "mobile suit gundam",
+        "compared_jm_form": "gundam",
+        "normalized_alias_concepts": [
+          "parody:gundam"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "GUNDAM創戰者",
+      "id": "parody:gundam build divers",
+      "namespace": "parody",
+      "score": 0.9489598870277405,
+      "evidence": {
+        "matched_alias_form": "高达创形者",
+        "compared_jm_form": "gundam创战者",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 3
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "GUNDAM創戰者",
       "id": "parody:gundam build fighters",
       "namespace": "parody",
@@ -2144,7 +2487,21 @@
         "compared_jm_form": "gundam创战者",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 3
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "GUNDAM創戰者",
+      "id": "parody:gundam build fighters try",
+      "namespace": "parody",
+      "score": 0.9525604248046875,
+      "evidence": {
+        "matched_alias_form": "高达创战者try",
+        "compared_jm_form": "gundam创战者",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 3
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -2184,6 +2541,20 @@
       "evidence": {
         "matched_alias_form": "go princess precure",
         "compared_jm_form": "go!princess",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "GrandOrder",
+      "id": "parody:fate grand order",
+      "namespace": "parody",
+      "score": 0.9501491785049438,
+      "evidence": {
+        "matched_alias_form": "fate/grand order",
+        "compared_jm_form": "grandorder",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -2312,6 +2683,20 @@
       "evidence": {
         "matched_alias_form": "the idolmaster",
         "compared_jm_form": "idolmaster",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "III～ダ・カーポIII～",
+      "id": "parody:da capo iii",
+      "namespace": "parody",
+      "score": 0.9532134532928467,
+      "evidence": {
+        "matched_alias_form": "da capo iii",
+        "compared_jm_form": "iii~ダ・カーポiii~",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -2459,6 +2844,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "LOVEる",
+      "id": "parody:to love-ru",
+      "namespace": "parody",
+      "score": 0.9522882699966431,
+      "evidence": {
+        "matched_alias_form": "to love-ru",
+        "compared_jm_form": "loveる",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "LeagueofLegends",
       "id": "parody:league of legends",
       "namespace": "parody",
@@ -2504,6 +2903,22 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "LoveLive!",
+      "id": "parody:love live sunshine",
+      "namespace": "parody",
+      "score": 0.9493719935417175,
+      "evidence": {
+        "matched_alias_form": "lovelive!sunshine!!",
+        "compared_jm_form": "lovelive!",
+        "normalized_alias_concepts": [
+          "parody:love live"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -2749,6 +3164,20 @@
             "text": "one piece"
           }
         ],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "Oshioki",
+      "id": "parody:oshioki sweetie",
+      "namespace": "parody",
+      "score": 0.9528088569641113,
+      "evidence": {
+        "matched_alias_form": "oshioki sweetie",
+        "compared_jm_form": "oshioki",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
         "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
@@ -3125,6 +3554,22 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "ToHeart",
+      "id": "parody:toheart2",
+      "namespace": "parody",
+      "score": 0.9505131244659424,
+      "evidence": {
+        "matched_alias_form": "toheart2",
+        "compared_jm_form": "toheart",
+        "normalized_alias_concepts": [
+          "parody:to heart"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "ToLOVEる",
       "id": "parody:to love-ru",
       "namespace": "parody",
@@ -3132,6 +3577,34 @@
       "evidence": {
         "matched_alias_form": "to love-ru",
         "compared_jm_form": "toloveる",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ToLOVEる-とらぶる",
+      "id": "parody:to love-ru",
+      "namespace": "parody",
+      "score": 0.9512053728103638,
+      "evidence": {
+        "matched_alias_form": "to love-ru",
+        "compared_jm_form": "toloveる-とらぶる",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ToLOVEる-とらぶる-",
+      "id": "parody:to love-ru",
+      "namespace": "parody",
+      "score": 0.9536154270172119,
+      "evidence": {
+        "matched_alias_form": "to love-ru",
+        "compared_jm_form": "toloveる-とらぶる-",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -3513,6 +3986,36 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "achikochi",
+      "id": "parody:acchi kocchi",
+      "namespace": "parody",
+      "score": 0.9512292146682739,
+      "evidence": {
+        "matched_alias_form": "acchi kocchi",
+        "compared_jm_form": "achikochi",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "aikatsu",
+      "id": "parody:aikatsu friends",
+      "namespace": "parody",
+      "score": 0.9538585543632507,
+      "evidence": {
+        "matched_alias_form": "aikatsu friends",
+        "compared_jm_form": "aikatsu",
+        "normalized_alias_concepts": [
+          "parody:aikatsu"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "akebi",
       "id": "parody:akebi no mi",
       "namespace": "parody",
@@ -3618,6 +4121,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "arale",
+      "id": "parody:dr. slump",
+      "namespace": "parody",
+      "score": 0.9490576982498169,
+      "evidence": {
+        "matched_alias_form": "阿拉蕾",
+        "compared_jm_form": "arale",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "auntie",
       "id": "female:aunt",
       "namespace": "female",
@@ -3625,6 +4142,20 @@
       "evidence": {
         "matched_alias_form": "aunt",
         "compared_jm_form": "auntie",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "aチャンネル",
+      "id": "parody:a channel",
+      "namespace": "parody",
+      "score": 0.9510313868522644,
+      "evidence": {
+        "matched_alias_form": "a频道",
+        "compared_jm_form": "aチャンネル",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -4019,6 +4550,22 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "chaos",
+      "id": "parody:anarchy reigns",
+      "namespace": "parody",
+      "score": 0.9505805969238281,
+      "evidence": {
+        "matched_alias_form": "极度混乱",
+        "compared_jm_form": "chaos",
+        "normalized_alias_concepts": [
+          "character:chaos"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "charelotte",
       "id": "parody:charlotte",
       "namespace": "parody",
@@ -4057,6 +4604,20 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "cherrygirl",
+      "id": "parody:prunus girl",
+      "namespace": "parody",
+      "score": 0.9532878398895264,
+      "evidence": {
+        "matched_alias_form": "樱桃少女",
+        "compared_jm_form": "cherrygirl",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -4306,6 +4867,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "deceiver",
+      "id": "parody:deception",
+      "namespace": "parody",
+      "score": 0.9502804279327393,
+      "evidence": {
+        "matched_alias_form": "deception",
+        "compared_jm_form": "deceiver",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "diary",
       "id": "parody:your diary",
       "namespace": "parody",
@@ -4548,6 +5123,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "fate/garnd",
+      "id": "parody:fate grand order",
+      "namespace": "parody",
+      "score": 0.9509902000427246,
+      "evidence": {
+        "matched_alias_form": "fate grand order",
+        "compared_jm_form": "fate/garnd",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "fateapocrypha",
       "id": "parody:fate apocrypha",
       "namespace": "parody",
@@ -4609,6 +5198,20 @@
             "text": "Fate/EXTRA"
           }
         ],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "fategrand",
+      "id": "parody:fate grand order",
+      "namespace": "parody",
+      "score": 0.9523837566375732,
+      "evidence": {
+        "matched_alias_form": "fate grand order",
+        "compared_jm_form": "fategrand",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
         "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
@@ -4723,6 +5326,22 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "frozen",
+      "id": "parody:freezing",
+      "namespace": "parody",
+      "score": 0.951630711555481,
+      "evidence": {
+        "matched_alias_form": "freezing",
+        "compared_jm_form": "frozen",
+        "normalized_alias_concepts": [
+          "parody:frozen"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -4868,6 +5487,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "grandorder",
+      "id": "parody:fate grand order",
+      "namespace": "parody",
+      "score": 0.9501491785049438,
+      "evidence": {
+        "matched_alias_form": "fate/grand order",
+        "compared_jm_form": "grandorder",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "gridman",
       "id": "parody:ssss.gridman",
       "namespace": "parody",
@@ -4878,6 +5511,36 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "gs美神",
+      "id": "parody:ghost sweeper mikami",
+      "namespace": "parody",
+      "score": 0.9483503103256226,
+      "evidence": {
+        "matched_alias_form": "gs美神 極樂大作戰!!",
+        "compared_jm_form": "gs美神",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "gundam",
+      "id": "parody:mobile suit gundam",
+      "namespace": "parody",
+      "score": 0.953370988368988,
+      "evidence": {
+        "matched_alias_form": "mobile suit gundam",
+        "compared_jm_form": "gundam",
+        "normalized_alias_concepts": [
+          "parody:gundam"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -4924,6 +5587,20 @@
       "evidence": {
         "matched_alias_form": "hane ame",
         "compared_jm_form": "haneame雨波",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "harmonious",
+      "id": "parody:harmonia",
+      "namespace": "parody",
+      "score": 0.9496167898178101,
+      "evidence": {
+        "matched_alias_form": "harmonia",
+        "compared_jm_form": "harmonious",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -4997,6 +5674,20 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "houkago",
+      "id": "parody:houkago play",
+      "namespace": "parody",
+      "score": 0.949871301651001,
+      "evidence": {
+        "matched_alias_form": "houkago play",
+        "compared_jm_form": "houkago",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -5079,6 +5770,22 @@
         "matched_alias_form": "kantai collection",
         "compared_jm_form": "kancolle",
         "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "kuroko",
+      "id": "parody:kuroko no basuke",
+      "namespace": "parody",
+      "score": 0.9530826807022095,
+      "evidence": {
+        "matched_alias_form": "kuroko no basuke",
+        "compared_jm_form": "kuroko",
+        "normalized_alias_concepts": [
+          "artist:kuroko"
+        ],
         "supporting_aliases": [],
         "semantic_concept_count": 1
       },
@@ -5174,6 +5881,20 @@
         "normalized_alias_concepts": [
           "group:love-rs"
         ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "loveる",
+      "id": "parody:to love-ru",
+      "namespace": "parody",
+      "score": 0.9522882699966431,
+      "evidence": {
+        "matched_alias_form": "to love-ru",
+        "compared_jm_form": "loveる",
+        "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
       },
@@ -5329,6 +6050,20 @@
       "evidence": {
         "matched_alias_form": "火影忍者",
         "compared_jm_form": "naruto/火影",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "negima",
+      "id": "parody:mahou sensei negima",
+      "namespace": "parody",
+      "score": 0.952181339263916,
+      "evidence": {
+        "matched_alias_form": "mahou sensei negima",
+        "compared_jm_form": "negima",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -5760,6 +6495,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "oshioki",
+      "id": "parody:oshioki sweetie",
+      "namespace": "parody",
+      "score": 0.9528088569641113,
+      "evidence": {
+        "matched_alias_form": "oshioki sweetie",
+        "compared_jm_form": "oshioki",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "osたん",
       "id": "parody:os-tan",
       "namespace": "parody",
@@ -5924,6 +6673,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "piaキャロットへようこそ",
+      "id": "parody:pia carrot e youkoso",
+      "namespace": "parody",
+      "score": 0.9513669013977051,
+      "evidence": {
+        "matched_alias_form": "歡迎來到pia carrot!!",
+        "compared_jm_form": "piaキャロットへようこそ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "pokenon",
       "id": "parody:pokemon",
       "namespace": "parody",
@@ -5961,7 +6724,21 @@
         "compared_jm_form": "precure",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "precure",
+      "id": "parody:wonderful precure",
+      "namespace": "parody",
+      "score": 0.949469268321991,
+      "evidence": {
+        "matched_alias_form": "wonderful precure",
+        "compared_jm_form": "precure",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -6236,6 +7013,20 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "shimai",
+      "id": "parody:ai shimai",
+      "namespace": "parody",
+      "score": 0.9537786245346069,
+      "evidence": {
+        "matched_alias_form": "ai shimai",
+        "compared_jm_form": "shimai",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -6613,6 +7404,36 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "toheart",
+      "id": "parody:toheart2",
+      "namespace": "parody",
+      "score": 0.9505131244659424,
+      "evidence": {
+        "matched_alias_form": "toheart2",
+        "compared_jm_form": "toheart",
+        "normalized_alias_concepts": [
+          "parody:to heart"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "tohou",
+      "id": "parody:touhou project",
+      "namespace": "parody",
+      "score": 0.9494490623474121,
+      "evidence": {
+        "matched_alias_form": "touhou project",
+        "compared_jm_form": "tohou",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "toloveる",
       "id": "parody:to love-ru",
       "namespace": "parody",
@@ -6677,6 +7498,22 @@
         "matched_alias_form": "translated",
         "compared_jm_form": "translation",
         "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "tsubasa",
+      "id": "parody:captain tsubasa",
+      "namespace": "parody",
+      "score": 0.9536411762237549,
+      "evidence": {
+        "matched_alias_form": "captain tsubasa",
+        "compared_jm_form": "tsubasa",
+        "normalized_alias_concepts": [
+          "artist:tsubasa"
+        ],
         "supporting_aliases": [],
         "semantic_concept_count": 1
       },
@@ -6760,6 +7597,20 @@
       "evidence": {
         "matched_alias_form": "virginity",
         "compared_jm_form": "virgin",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "vocaloid2",
+      "id": "parody:vocaloid",
+      "namespace": "parody",
+      "score": 0.9487593770027161,
+      "evidence": {
+        "matched_alias_form": "vocaloid",
+        "compared_jm_form": "vocaloid2",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -7117,6 +7968,49 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "《為什麼老師會在這里？》",
+      "id": "parody:nande koko ni sensei ga",
+      "namespace": "parody",
+      "score": 0.9519131183624268,
+      "evidence": {
+        "matched_alias_form": "為什麼老師會在這裡!?",
+        "compared_jm_form": "《為什麼老師會在這里?》",
+        "normalized_alias_concepts": [
+          "parody:nande koko ni sensei ga"
+        ],
+        "supporting_aliases": [
+          {
+            "source": "ehtag",
+            "text": "为什么老师会在这里！？"
+          },
+          {
+            "source": "panda-cn",
+            "text": "为什么老师会在这里！？"
+          },
+          {
+            "source": "panda-tw",
+            "text": "為什麼老師會在這裡！？"
+          }
+        ],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ああっ女神さまっ",
+      "id": "parody:ah my goddess",
+      "namespace": "parody",
+      "score": 0.9532056450843811,
+      "evidence": {
+        "matched_alias_form": "ah my goddess",
+        "compared_jm_form": "ああっ女神さまっ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "あいうら",
       "id": "parody:aiura",
       "namespace": "parody",
@@ -7152,6 +8046,34 @@
       "evidence": {
         "matched_alias_form": "asobi asobase",
         "compared_jm_form": "あそびあそばせ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "あそびにいくヨ",
+      "id": "parody:asobi ni iku yo",
+      "namespace": "parody",
+      "score": 0.9512974619865417,
+      "evidence": {
+        "matched_alias_form": "asobi ni iku yo",
+        "compared_jm_form": "あそびにいくヨ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "あの夏で待ってる",
+      "id": "parody:ano natsu de matteru",
+      "namespace": "parody",
+      "score": 0.9539158344268799,
+      "evidence": {
+        "matched_alias_form": "ano natsu de matteru",
+        "compared_jm_form": "あの夏で待ってる",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -7235,6 +8157,34 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "あんさんぶるスターズ",
+      "id": "parody:ensemble stars",
+      "namespace": "parody",
+      "score": 0.9525737762451172,
+      "evidence": {
+        "matched_alias_form": "ensemble stars",
+        "compared_jm_form": "あんさんぶるスターズ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "あんさんぶるスターズ!",
+      "id": "parody:ensemble stars",
+      "namespace": "parody",
+      "score": 0.9497886300086975,
+      "evidence": {
+        "matched_alias_form": "ensemble stars",
+        "compared_jm_form": "あんさんぶるスターズ!",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "いちご100",
       "id": "parody:ichigo 100",
       "namespace": "parody",
@@ -7291,6 +8241,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "いとこのあのこ",
+      "id": "parody:itoko no ko",
+      "namespace": "parody",
+      "score": 0.9506697058677673,
+      "evidence": {
+        "matched_alias_form": "いとこのこ",
+        "compared_jm_form": "いとこのあのこ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "いろとりどりのセカイ",
       "id": "parody:irotoridori no sekai",
       "namespace": "parody",
@@ -7298,6 +8262,20 @@
       "evidence": {
         "matched_alias_form": "irotoridori no sekai",
         "compared_jm_form": "いろとりどりのセカイ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "うちのメイドがウザすぎる",
+      "id": "parody:uchi no maid ga uzasugiru",
+      "namespace": "parody",
+      "score": 0.9511722922325134,
+      "evidence": {
+        "matched_alias_form": "uchi no maid ga uzasugiru",
+        "compared_jm_form": "うちのメイドがウザすぎる",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -7417,6 +8395,34 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "えなじぃキョーカ",
+      "id": "parody:energy kyouka",
+      "namespace": "parody",
+      "score": 0.9487146139144897,
+      "evidence": {
+        "matched_alias_form": "energy kyouka",
+        "compared_jm_form": "えなじぃキョーカ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "おおかみと七匹の子山羊detail",
+      "id": "parody:the wolf and the seven young kids",
+      "namespace": "parody",
+      "score": 0.9487165212631226,
+      "evidence": {
+        "matched_alias_form": "狼和七只小山羊",
+        "compared_jm_form": "おおかみと七匹の子山羊detail",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "おそ松さん",
       "id": "parody:osomatsu-san",
       "namespace": "parody",
@@ -7424,6 +8430,20 @@
       "evidence": {
         "matched_alias_form": "osomatsu-san",
         "compared_jm_form": "おそ松さん",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "おねがい☆ティーチャー",
+      "id": "parody:onegai teacher",
+      "namespace": "parody",
+      "score": 0.951596736907959,
+      "evidence": {
+        "matched_alias_form": "onegai teacher",
+        "compared_jm_form": "おねがい☆ティーチャー",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -7703,6 +8723,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "くノ一ツバキ",
+      "id": "parody:kunoichi tsubaki no mune no uchi",
+      "namespace": "parody",
+      "score": 0.9492201209068298,
+      "evidence": {
+        "matched_alias_form": "kunoichi tsubaki no mune no uchi",
+        "compared_jm_form": "くノ一ツバキ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "けいおん",
       "id": "parody:k-on",
       "namespace": "parody",
@@ -7710,6 +8744,34 @@
       "evidence": {
         "matched_alias_form": "k-on",
         "compared_jm_form": "けいおん",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "けいおん!",
+      "id": "parody:k-on",
+      "namespace": "parody",
+      "score": 0.9490364193916321,
+      "evidence": {
+        "matched_alias_form": "k-on",
+        "compared_jm_form": "けいおん!",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "けいおん！",
+      "id": "parody:k-on",
+      "namespace": "parody",
+      "score": 0.9490364193916321,
+      "evidence": {
+        "matched_alias_form": "k-on",
+        "compared_jm_form": "けいおん!",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -7801,6 +8863,48 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "こどものじかん",
+      "id": "parody:kodomo no jikan",
+      "namespace": "parody",
+      "score": 0.9536377191543579,
+      "evidence": {
+        "matched_alias_form": "kodomo no jikan",
+        "compared_jm_form": "こどものじかん",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "この世の果てで戀を唄う少女yu",
+      "id": "parody:yu-no",
+      "namespace": "parody",
+      "score": 0.9514757394790649,
+      "evidence": {
+        "matched_alias_form": "世界尽头咏唱恋曲的少女yu-no",
+        "compared_jm_form": "この世の果てで恋を呗う少女yu",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "この素晴らしい世界に祝福を",
+      "id": "parody:kono subarashii sekai ni syukufuku o",
+      "namespace": "parody",
+      "score": 0.9513558745384216,
+      "evidence": {
+        "matched_alias_form": "為美好的世界獻上祝福!",
+        "compared_jm_form": "この素晴らしい世界に祝福を",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "この素晴らしい世界に祝福を!",
       "id": "parody:kono subarashii sekai ni syukufuku o",
       "namespace": "parody",
@@ -7808,6 +8912,20 @@
       "evidence": {
         "matched_alias_form": "為美好的世界獻上祝福!",
         "compared_jm_form": "この素晴らしい世界に祝福を!",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "この素晴らしい世界の祝福",
+      "id": "parody:kono subarashii sekai ni syukufuku o",
+      "namespace": "parody",
+      "score": 0.9516395926475525,
+      "evidence": {
+        "matched_alias_form": "為美好的世界獻上祝福!",
+        "compared_jm_form": "この素晴らしい世界の祝福",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -7871,6 +8989,48 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "こ素晴らしい世界に祝福を",
+      "id": "parody:kono subarashii sekai ni syukufuku o",
+      "namespace": "parody",
+      "score": 0.9532753229141235,
+      "evidence": {
+        "matched_alias_form": "為美好的世界獻上祝福!",
+        "compared_jm_form": "こ素晴らしい世界に祝福を",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ご注文はうさぎですか",
+      "id": "parody:gochuumon wa usagi desu ka",
+      "namespace": "parody",
+      "score": 0.9532380104064941,
+      "evidence": {
+        "matched_alias_form": "gochuumon wa usagi desu ka",
+        "compared_jm_form": "ご注文はうさぎですか",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ご注文はうさぎですか？",
+      "id": "parody:gochuumon wa usagi desu ka",
+      "namespace": "parody",
+      "score": 0.9533886909484863,
+      "evidence": {
+        "matched_alias_form": "gochuumon wa usagi desu ka",
+        "compared_jm_form": "ご注文はうさぎですか?",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "さくら荘のペットな彼女",
       "id": "parody:sakurasou no pet na kanojo",
       "namespace": "parody",
@@ -7927,6 +9087,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "すーぱーそに",
+      "id": "parody:super sonico",
+      "namespace": "parody",
+      "score": 0.9515965580940247,
+      "evidence": {
+        "matched_alias_form": "super sonico",
+        "compared_jm_form": "すーぱーそに",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "すーぱーそに子",
       "id": "parody:super sonico",
       "namespace": "parody",
@@ -7969,6 +9143,34 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "たかぎさん",
+      "id": "parody:karakai jouzu no takagi-san",
+      "namespace": "parody",
+      "score": 0.9513167142868042,
+      "evidence": {
+        "matched_alias_form": "karakai jouzu no takagi-san",
+        "compared_jm_form": "たかぎさん",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "たまこまーけ",
+      "id": "parody:tamako market",
+      "namespace": "parody",
+      "score": 0.9505966305732727,
+      "evidence": {
+        "matched_alias_form": "tamako market",
+        "compared_jm_form": "たまこまーけ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "たまこまーけっと",
       "id": "parody:tamako market",
       "namespace": "parody",
@@ -7976,6 +9178,20 @@
       "evidence": {
         "matched_alias_form": "tamako market",
         "compared_jm_form": "たまこまーけっと",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ちち",
+      "id": "parody:chichi chichi",
+      "namespace": "parody",
+      "score": 0.9509665369987488,
+      "evidence": {
+        "matched_alias_form": "chichi chichi",
+        "compared_jm_form": "ちち",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -8050,6 +9266,20 @@
       "evidence": {
         "matched_alias_form": "tokimeki memorial",
         "compared_jm_form": "ときめきメモリアル",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "となりの吸血鬼さん",
+      "id": "parody:tonari no kyuuketsuki-san",
+      "namespace": "parody",
+      "score": 0.9494764804840088,
+      "evidence": {
+        "matched_alias_form": "tonari no kyuuketsuki-san",
+        "compared_jm_form": "となりの吸血鬼さん",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -8575,6 +9805,76 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "ぼくたちは勉強ができ",
+      "id": "parody:bokutachi wa benkyou ga dekinai",
+      "namespace": "parody",
+      "score": 0.9529382586479187,
+      "evidence": {
+        "matched_alias_form": "bokutachi wa benkyou ga dekinai",
+        "compared_jm_form": "ぼくたちは勉强ができ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ぼくたちは勉強ができない",
+      "id": "parody:bokutachi wa benkyou ga dekinai",
+      "namespace": "parody",
+      "score": 0.9535022974014282,
+      "evidence": {
+        "matched_alias_form": "bokutachi wa benkyou ga dekinai",
+        "compared_jm_form": "ぼくたちは勉强ができない",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ぼくたちは勉强ができない",
+      "id": "parody:bokutachi wa benkyou ga dekinai",
+      "namespace": "parody",
+      "score": 0.9535022974014282,
+      "evidence": {
+        "matched_alias_form": "bokutachi wa benkyou ga dekinai",
+        "compared_jm_form": "ぼくたちは勉强ができない",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ぼくはともだちがすくない",
+      "id": "parody:boku wa tomodachi ga sukunai",
+      "namespace": "parody",
+      "score": 0.9500453472137451,
+      "evidence": {
+        "matched_alias_form": "我的朋友很少",
+        "compared_jm_form": "ぼくはともだちがすくない",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ぼーだーぶれいく",
+      "id": "parody:border break",
+      "namespace": "parody",
+      "score": 0.9528985619544983,
+      "evidence": {
+        "matched_alias_form": "border break",
+        "compared_jm_form": "ぼーだーぶれいく",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "まおゆう",
       "id": "parody:maoyuu maou yuusha",
       "namespace": "parody",
@@ -8659,6 +9959,34 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "まよチキ!",
+      "id": "parody:mayo chiki",
+      "namespace": "parody",
+      "score": 0.949286699295044,
+      "evidence": {
+        "matched_alias_form": "mayo chiki",
+        "compared_jm_form": "まよチキ!",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "まよチキ！",
+      "id": "parody:mayo chiki",
+      "namespace": "parody",
+      "score": 0.949286699295044,
+      "evidence": {
+        "matched_alias_form": "mayo chiki",
+        "compared_jm_form": "まよチキ!",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "みこ",
       "id": "female:miko",
       "namespace": "female",
@@ -8687,6 +10015,20 @@
         ],
         "supporting_aliases": [],
         "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "みつどもえ",
+      "id": "parody:mitsudomoe",
+      "namespace": "parody",
+      "score": 0.952845573425293,
+      "evidence": {
+        "matched_alias_form": "mitsudomoe",
+        "compared_jm_form": "みつどもえ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -8726,6 +10068,34 @@
       "evidence": {
         "matched_alias_form": "moyashimon",
         "compared_jm_form": "もやしもん",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "やはり俺の青春ラブコメはまちがってい",
+      "id": "parody:yahari ore no seishun love come wa machigatteiru",
+      "namespace": "parody",
+      "score": 0.9488016366958618,
+      "evidence": {
+        "matched_alias_form": "yahari ore no seishun love come wa machigatteiru",
+        "compared_jm_form": "やはり俺の青春ラブコメはまちがってい",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "やはり俺の青春ラブコメはまちがっている",
+      "id": "parody:yahari ore no seishun love come wa machigatteiru",
+      "namespace": "parody",
+      "score": 0.9506598711013794,
+      "evidence": {
+        "matched_alias_form": "yahari ore no seishun love come wa machigatteiru",
+        "compared_jm_form": "やはり俺の青春ラブコメはまちがっている",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -8880,6 +10250,20 @@
       "evidence": {
         "matched_alias_form": "yotsubato",
         "compared_jm_form": "よつばと!",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "らんま1",
+      "id": "parody:ranma 12",
+      "namespace": "parody",
+      "score": 0.9487712383270264,
+      "evidence": {
+        "matched_alias_form": "ranma 12",
+        "compared_jm_form": "らんま1",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -9118,6 +10502,20 @@
       "evidence": {
         "matched_alias_form": "aquarion evol",
         "compared_jm_form": "アクエリオンevol",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "アクエリオンロゴス",
+      "id": "parody:aquarion logos",
+      "namespace": "parody",
+      "score": 0.9504634141921997,
+      "evidence": {
+        "matched_alias_form": "aquarion logos",
+        "compared_jm_form": "アクエリオンロゴス",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -9433,6 +10831,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "ウマ娘",
+      "id": "parody:uma musume pretty derby",
+      "namespace": "parody",
+      "score": 0.9511121511459351,
+      "evidence": {
+        "matched_alias_form": "賽馬娘",
+        "compared_jm_form": "ウマ娘",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "ウルトラマン",
       "id": "parody:ultraman",
       "namespace": "parody",
@@ -9489,6 +10901,20 @@
         ],
         "supporting_aliases": [],
         "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "エルメロイii世の事件簿",
+      "id": "parody:lord el-melloi ii sei no jikenbo",
+      "namespace": "parody",
+      "score": 0.9514100551605225,
+      "evidence": {
+        "matched_alias_form": "君主·埃爾梅羅二世事件簿",
+        "compared_jm_form": "エルメロイii世の事件簿",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -9633,6 +11059,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "カノン",
+      "id": "parody:kanon",
+      "namespace": "parody",
+      "score": 0.9494479894638062,
+      "evidence": {
+        "matched_alias_form": "kanon",
+        "compared_jm_form": "カノン",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "カレイドスター",
       "id": "parody:kaleido star",
       "namespace": "parody",
@@ -9654,6 +11094,20 @@
       "evidence": {
         "matched_alias_form": "cardcaptor sakura",
         "compared_jm_form": "カードキャプターさくら",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "カードファイト!!",
+      "id": "parody:cardfight vanguard",
+      "namespace": "parody",
+      "score": 0.9497523903846741,
+      "evidence": {
+        "matched_alias_form": "cardfight vanguard",
+        "compared_jm_form": "カードファイト!!",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -9782,7 +11236,21 @@
         "compared_jm_form": "ガンダムビルドファイターズ",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ガンダムビルドファイターズ",
+      "id": "parody:gundam build fighters try",
+      "namespace": "parody",
+      "score": 0.9522368907928467,
+      "evidence": {
+        "matched_alias_form": "gundam build fighters try",
+        "compared_jm_form": "ガンダムビルドファイターズ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -9822,6 +11290,20 @@
       "evidence": {
         "matched_alias_form": "gantz",
         "compared_jm_form": "ガンツ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ガンパレード",
+      "id": "parody:gunparade march",
+      "namespace": "parody",
+      "score": 0.9533718824386597,
+      "evidence": {
+        "matched_alias_form": "gunparade march",
+        "compared_jm_form": "ガンパレード",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -10025,6 +11507,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "キルらキル",
+      "id": "parody:kill la kill",
+      "namespace": "parody",
+      "score": 0.953702449798584,
+      "evidence": {
+        "matched_alias_form": "kill la kill",
+        "compared_jm_form": "キルらキル",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "キルラキル",
       "id": "parody:kill la kill",
       "namespace": "parody",
@@ -10144,6 +11640,34 @@
       "evidence": {
         "matched_alias_form": "queens blade",
         "compared_jm_form": "クイーンズブレード",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "クイーンズブレード2",
+      "id": "parody:queens blade",
+      "namespace": "parody",
+      "score": 0.9520974159240723,
+      "evidence": {
+        "matched_alias_form": "queens blade",
+        "compared_jm_form": "クイーンズブレード2",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "クオリディア",
+      "id": "parody:qualidea code",
+      "namespace": "parody",
+      "score": 0.9499807357788086,
+      "evidence": {
+        "matched_alias_form": "qualidea code",
+        "compared_jm_form": "クオリディア",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -10295,6 +11819,34 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "グリザイアの果実",
+      "id": "parody:grisaia no kajitsu",
+      "namespace": "parody",
+      "score": 0.9533113241195679,
+      "evidence": {
+        "matched_alias_form": "grisaia no kajitsu",
+        "compared_jm_form": "グリザイアの果実",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "グリムガル",
+      "id": "parody:hai to gensou no grimgar",
+      "namespace": "parody",
+      "score": 0.9493962526321411,
+      "evidence": {
+        "matched_alias_form": "灰与幻想的格林姆迦尔",
+        "compared_jm_form": "グリムガル",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "ケロロ軍曹",
       "id": "parody:keroro gunsou",
       "namespace": "parody",
@@ -10386,6 +11938,20 @@
       "evidence": {
         "matched_alias_form": "早乙女らぶ",
         "compared_jm_form": "コスプレ早乙女らぶ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "コナン",
+      "id": "parody:detective conan",
+      "namespace": "parody",
+      "score": 0.9518519639968872,
+      "evidence": {
+        "matched_alias_form": "detective conan",
+        "compared_jm_form": "コナン",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -10785,6 +12351,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "シティーハンター",
+      "id": "parody:city hunter",
+      "namespace": "parody",
+      "score": 0.9524276256561279,
+      "evidence": {
+        "matched_alias_form": "城市獵人",
+        "compared_jm_form": "シティーハンター",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "シドニアの騎士",
       "id": "parody:knights of sidonia",
       "namespace": "parody",
@@ -11016,6 +12596,48 @@
       "evidence": {
         "matched_alias_form": "joker game",
         "compared_jm_form": "ジョーカーゲーム",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "スイートプリキュア",
+      "id": "parody:suite precure",
+      "namespace": "parody",
+      "score": 0.953185498714447,
+      "evidence": {
+        "matched_alias_form": "suite precure",
+        "compared_jm_form": "スイートプリキュア",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "スイートプリキュア♪",
+      "id": "parody:suite precure",
+      "namespace": "parody",
+      "score": 0.9486228227615356,
+      "evidence": {
+        "matched_alias_form": "suite precure",
+        "compared_jm_form": "スイートプリキュア♪",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "スクールガールストライカーズ",
+      "id": "parody:schoolgirl strikers",
+      "namespace": "parody",
+      "score": 0.9526230096817017,
+      "evidence": {
+        "matched_alias_form": "schoolgirl strikers",
+        "compared_jm_form": "スクールガールストライカーズ",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -11359,6 +12981,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "センチメンタルグラフティ",
+      "id": "parody:sentimental graffiti",
+      "namespace": "parody",
+      "score": 0.9525890350341797,
+      "evidence": {
+        "matched_alias_form": "sentimental graffiti",
+        "compared_jm_form": "センチメンタルグラフティ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "セーラームーン",
       "id": "parody:sailor moon",
       "namespace": "parody",
@@ -11366,6 +13002,20 @@
       "evidence": {
         "matched_alias_form": "sailor moon",
         "compared_jm_form": "セーラームーン",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ゼスティリア",
+      "id": "parody:tales of zestiria",
+      "namespace": "parody",
+      "score": 0.9538894891738892,
+      "evidence": {
+        "matched_alias_form": "tales of zestiria",
+        "compared_jm_form": "ゼスティリア",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -11653,6 +13303,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "ダイヤのa",
+      "id": "parody:daiya no ace",
+      "namespace": "parody",
+      "score": 0.9526231288909912,
+      "evidence": {
+        "matched_alias_form": "daiya no ace",
+        "compared_jm_form": "ダイヤのa",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "ダンガンロンパ",
       "id": "parody:danganronpa",
       "namespace": "parody",
@@ -11832,6 +13496,20 @@
       "evidence": {
         "matched_alias_form": "tales of symphonia",
         "compared_jm_form": "テイルズオブシンフォニア",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "テイルズオブジアビス",
+      "id": "parody:tales of the abyss",
+      "namespace": "parody",
+      "score": 0.9500349164009094,
+      "evidence": {
+        "matched_alias_form": "tales of the abyss",
+        "compared_jm_form": "テイルズオブジアビス",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -12021,6 +13699,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "デッドオアアライブ",
+      "id": "parody:dead or alive",
+      "namespace": "parody",
+      "score": 0.9526326656341553,
+      "evidence": {
+        "matched_alias_form": "死或生",
+        "compared_jm_form": "デッドオアアライブ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "デビルサバイバー2",
       "id": "parody:devil survivor 2",
       "namespace": "parody",
@@ -12126,6 +13818,20 @@
       "evidence": {
         "matched_alias_form": "doraemon",
         "compared_jm_form": "ドラえもん",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ドラクエ5",
+      "id": "parody:dragon quest v",
+      "namespace": "parody",
+      "score": 0.9518522620201111,
+      "evidence": {
+        "matched_alias_form": "dragon quest v",
+        "compared_jm_form": "ドラクエ5",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -12665,6 +14371,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "ニューゲーム",
+      "id": "parody:new game",
+      "namespace": "parody",
+      "score": 0.9495877027511597,
+      "evidence": {
+        "matched_alias_form": "new game",
+        "compared_jm_form": "ニューゲーム",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "ニーアオートマタ",
       "id": "parody:nier automata",
       "namespace": "parody",
@@ -12973,6 +14693,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "バイオハザード",
+      "id": "parody:resident evil",
+      "namespace": "parody",
+      "score": 0.9500411748886108,
+      "evidence": {
+        "matched_alias_form": "生化危机",
+        "compared_jm_form": "バイオハザード",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "バカとテストと召唤兽",
       "id": "parody:baka to test to shoukanjuu",
       "namespace": "parody",
@@ -13225,6 +14959,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "パルテナの鏡",
+      "id": "parody:kid icarus",
+      "namespace": "parody",
+      "score": 0.9512338042259216,
+      "evidence": {
+        "matched_alias_form": "光神話 帕爾提娜之鏡",
+        "compared_jm_form": "パルテナの鏡",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "パンでpeace",
       "id": "parody:pan de peace",
       "namespace": "parody",
@@ -13379,6 +15127,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "ビルドダイバーズ",
+      "id": "parody:gundam build divers",
+      "namespace": "parody",
+      "score": 0.953788161277771,
+      "evidence": {
+        "matched_alias_form": "gundam build divers",
+        "compared_jm_form": "ビルドダイバーズ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "ビルドファイター",
       "id": "parody:gundam build fighters",
       "namespace": "parody",
@@ -13435,6 +15197,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "ファイアエンブレムif",
+      "id": "parody:fire emblem fates",
+      "namespace": "parody",
+      "score": 0.9518150687217712,
+      "evidence": {
+        "matched_alias_form": "火焰之紋章 if",
+        "compared_jm_form": "ファイアエンブレムif",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "ファイアーエムブレム",
       "id": "parody:fire emblem",
       "namespace": "parody",
@@ -13456,6 +15232,20 @@
       "evidence": {
         "matched_alias_form": "fire emblem awakening",
         "compared_jm_form": "ファイアーエムブレム覚醒",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ファイナルファイト",
+      "id": "parody:final fight",
+      "namespace": "parody",
+      "score": 0.9525596499443054,
+      "evidence": {
+        "matched_alias_form": "final fight",
+        "compared_jm_form": "ファイナルファイト",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -13785,6 +15575,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "ファンタシースターポータブル2インフィニティ",
+      "id": "parody:phantasy star portable 2",
+      "namespace": "parody",
+      "score": 0.9535525441169739,
+      "evidence": {
+        "matched_alias_form": "phantasy star portable 2",
+        "compared_jm_form": "ファンタシースターポータブル2インフィニティ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "ファンタジーアースゼロ",
       "id": "parody:fantasy earth zero",
       "namespace": "parody",
@@ -14009,6 +15813,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "ブレイブウィッチーズ",
+      "id": "parody:brave witches",
+      "namespace": "parody",
+      "score": 0.9520155191421509,
+      "evidence": {
+        "matched_alias_form": "brave witches",
+        "compared_jm_form": "ブレイブウィッチーズ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "ブレイブビーツ",
       "id": "parody:brave beats",
       "namespace": "parody",
@@ -14044,6 +15862,34 @@
       "evidence": {
         "matched_alias_form": "blazblue",
         "compared_jm_form": "ブレイブルー",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "プリキュアアラモード",
+      "id": "parody:kirakira precure a la mode",
+      "namespace": "parody",
+      "score": 0.9508594274520874,
+      "evidence": {
+        "matched_alias_form": "kirakira precure a la mode",
+        "compared_jm_form": "プリキュアアラモード",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "プリズマ☆イリヤ",
+      "id": "parody:fate kaleid liner prisma illya",
+      "namespace": "parody",
+      "score": 0.9493930339813232,
+      "evidence": {
+        "matched_alias_form": "魔法少女☆伊莉雅",
+        "compared_jm_form": "プリズマ☆イリヤ",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -14356,6 +16202,20 @@
       "evidence": {
         "matched_alias_form": "pop'n music",
         "compared_jm_form": "ポップンミュージック",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "マギmagi",
+      "id": "parody:magi the labyrinth of magic",
+      "namespace": "parody",
+      "score": 0.9531370401382446,
+      "evidence": {
+        "matched_alias_form": "魔笛magi",
+        "compared_jm_form": "マギmagi",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -14755,6 +16615,34 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "モンハン",
+      "id": "parody:monster hunter",
+      "namespace": "parody",
+      "score": 0.9528766870498657,
+      "evidence": {
+        "matched_alias_form": "monster hunter",
+        "compared_jm_form": "モンハン",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "モン娘のいる日常",
+      "id": "parody:monster musume no iru nichijou",
+      "namespace": "parody",
+      "score": 0.951836347579956,
+      "evidence": {
+        "matched_alias_form": "魔物娘的相伴日常",
+        "compared_jm_form": "モン娘のいる日常",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "モーレツ宇宙海賊",
       "id": "parody:mouretsu pirates",
       "namespace": "parody",
@@ -14979,6 +16867,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "リアル麻雀",
+      "id": "parody:super real mahjong",
+      "namespace": "parody",
+      "score": 0.948920726776123,
+      "evidence": {
+        "matched_alias_form": "super real mahjong",
+        "compared_jm_form": "リアル麻雀",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "リトルウィッチアカデミア",
       "id": "parody:little witch academia",
       "namespace": "parody",
@@ -15000,6 +16902,34 @@
       "evidence": {
         "matched_alias_form": "little busters",
         "compared_jm_form": "リトルバスターズ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "リリカルなのは",
+      "id": "parody:mahou shoujo lyrical nanoha",
+      "namespace": "parody",
+      "score": 0.9497170448303223,
+      "evidence": {
+        "matched_alias_form": "mahou shoujo lyrical nanoha",
+        "compared_jm_form": "リリカルなのは",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "リング",
+      "id": "parody:the ring",
+      "namespace": "parody",
+      "score": 0.9498511552810669,
+      "evidence": {
+        "matched_alias_form": "the ring",
+        "compared_jm_form": "リング",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -15030,7 +16960,21 @@
         "compared_jm_form": "ルーンファクトリー",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "ルーンファクトリー",
+      "id": "parody:rune factory 4",
+      "namespace": "parody",
+      "score": 0.9495283365249634,
+      "evidence": {
+        "matched_alias_form": "符文工厂4",
+        "compared_jm_form": "ルーンファクトリー",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -15639,6 +17583,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "上低音號",
+      "id": "parody:hibike euphonium",
+      "namespace": "parody",
+      "score": 0.9488956332206726,
+      "evidence": {
+        "matched_alias_form": "吹響!上低音號",
+        "compared_jm_form": "上低音號",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "上最強の弟子ケンイチ",
       "id": "parody:historys strongest disciple kenichi",
       "namespace": "parody",
@@ -15646,6 +17604,20 @@
       "evidence": {
         "matched_alias_form": "史上最強弟子兼一",
         "compared_jm_form": "上最強の弟子ケンイチ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "上野さんは不器用",
+      "id": "parody:ueno-san wa bukiyou",
+      "namespace": "parody",
+      "score": 0.951515257358551,
+      "evidence": {
+        "matched_alias_form": "笨拙之極的上野",
+        "compared_jm_form": "上野さんは不器用",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -15709,6 +17681,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "世界树の迷宫iv",
+      "id": "parody:etrian odyssey",
+      "namespace": "parody",
+      "score": 0.9508085250854492,
+      "evidence": {
+        "matched_alias_form": "世界树的迷宫",
+        "compared_jm_form": "世界树の迷宫iv",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "世界樹の迷宮",
       "id": "parody:etrian odyssey",
       "namespace": "parody",
@@ -15751,6 +17737,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "世界樹の迷宮iv",
+      "id": "parody:etrian odyssey",
+      "namespace": "parody",
+      "score": 0.9508085250854492,
+      "evidence": {
+        "matched_alias_form": "世界树的迷宫",
+        "compared_jm_form": "世界树の迷宫iv",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "世界樹の迷宮v",
       "id": "parody:etrian odyssey",
       "namespace": "parody",
@@ -15772,6 +17772,20 @@
       "evidence": {
         "matched_alias_form": "世界树的迷宫",
         "compared_jm_form": "世界树の迷宫シリーズ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "世紀末オカルト學院",
+      "id": "parody:occult academy",
+      "namespace": "parody",
+      "score": 0.950252115726471,
+      "evidence": {
+        "matched_alias_form": "世纪末超自然学院",
+        "compared_jm_form": "世纪末オカルト学院",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -15873,6 +17887,34 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "中二病でも恋がしたい",
+      "id": "parody:chuunibyou demo koi ga shitai",
+      "namespace": "parody",
+      "score": 0.9496186971664429,
+      "evidence": {
+        "matched_alias_form": "chuunibyou demo koi ga shitai",
+        "compared_jm_form": "中二病でも恋がしたい",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "中二病でも戀が",
+      "id": "parody:chuunibyou demo koi ga shitai",
+      "namespace": "parody",
+      "score": 0.9511814117431641,
+      "evidence": {
+        "matched_alias_form": "中二病也要談戀愛!",
+        "compared_jm_form": "中二病でも戀が",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -16982,6 +19024,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "亂馬",
+      "id": "parody:ranma 12",
+      "namespace": "parody",
+      "score": 0.9515109062194824,
+      "evidence": {
+        "matched_alias_form": "亂馬1⁄2",
+        "compared_jm_form": "亂馬",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "亂馬1",
       "id": "parody:ranma 12",
       "namespace": "parody",
@@ -17017,6 +19073,34 @@
       "evidence": {
         "matched_alias_form": "五等分的新娘",
         "compared_jm_form": "五等分的花嫁",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "亜人ちゃんは語りたい",
+      "id": "parody:demi-chan wa kataritai",
+      "namespace": "parody",
+      "score": 0.9499897956848145,
+      "evidence": {
+        "matched_alias_form": "亚人酱有话要说",
+        "compared_jm_form": "亜人ちゃんは语りたい",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "亜人ちゃんは語りたい)",
+      "id": "parody:demi-chan wa kataritai",
+      "namespace": "parody",
+      "score": 0.9520583152770996,
+      "evidence": {
+        "matched_alias_form": "亚人酱有话要说",
+        "compared_jm_form": "亜人ちゃんは语りたい)",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -17090,6 +19174,34 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 3
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "交響詩篇エウレカ",
+      "id": "parody:eureka 7",
+      "namespace": "parody",
+      "score": 0.9510713815689087,
+      "evidence": {
+        "matched_alias_form": "交响诗篇 艾蕾卡7",
+        "compared_jm_form": "交响诗篇エウレカ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "交響詩篇エウレカセブン",
+      "id": "parody:eureka 7",
+      "namespace": "parody",
+      "score": 0.952680230140686,
+      "evidence": {
+        "matched_alias_form": "交響詩篇 艾蕾卡7",
+        "compared_jm_form": "交响诗篇エウレカセブン",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -17893,6 +20005,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "偽りの仮面",
+      "id": "parody:utawarerumono itsuwari no kamen",
+      "namespace": "parody",
+      "score": 0.9488426446914673,
+      "evidence": {
+        "matched_alias_form": "传颂之物 虚伪的假面",
+        "compared_jm_form": "伪りの仮面",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "偽娘\r\n日文",
       "id": "male:tomgirl",
       "namespace": "male",
@@ -18174,6 +20300,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "僕だけがいない街",
+      "id": "parody:boku dake ga inai machi",
+      "namespace": "parody",
+      "score": 0.9489026069641113,
+      "evidence": {
+        "matched_alias_form": "只有我不存在的城市",
+        "compared_jm_form": "仆だけがいない街",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "僕のヒーローアカデミ",
       "id": "parody:my hero academia",
       "namespace": "parody",
@@ -18281,7 +20421,35 @@
         "compared_jm_form": "光之美少女",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 3
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "光之美少女",
+      "id": "parody:star twinkle precure",
+      "namespace": "parody",
+      "score": 0.9526970386505127,
+      "evidence": {
+        "matched_alias_form": "星光闪亮☆光之美少女",
+        "compared_jm_form": "光之美少女",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 3
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "光之美少女",
+      "id": "parody:wonderful precure",
+      "namespace": "parody",
+      "score": 0.9499011039733887,
+      "evidence": {
+        "matched_alias_form": "美妙宠物 光之美少女",
+        "compared_jm_form": "光之美少女",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 3
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -18832,6 +21000,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "刀ノ语",
+      "id": "parody:katanagatari",
+      "namespace": "parody",
+      "score": 0.9493551254272461,
+      "evidence": {
+        "matched_alias_form": "刀语",
+        "compared_jm_form": "刀ノ语",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "刀剑神域",
       "id": "parody:sword art online",
       "namespace": "parody",
@@ -18965,6 +21147,20 @@
       "evidence": {
         "matched_alias_form": "勇者大戰魔物娘",
         "compared_jm_form": "勇者大戰怪物女孩",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "勇者廃業",
+      "id": "parody:yuusha yamemasu",
+      "namespace": "parody",
+      "score": 0.9502996206283569,
+      "evidence": {
+        "matched_alias_form": "勇者,辞职不干了",
+        "compared_jm_form": "勇者廃业",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -20360,6 +22556,34 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "問題児たちが異世界から來るそうですよ",
+      "id": "parody:mondaiji-tachi ga isekai kara kuru sou desu yo",
+      "namespace": "parody",
+      "score": 0.9498417377471924,
+      "evidence": {
+        "matched_alias_form": "问题儿童都来自异世界?",
+        "compared_jm_form": "问题児たちが异世界から来るそうですよ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "問題児たちが異世界から來るそうですよ？",
+      "id": "parody:mondaiji-tachi ga isekai kara kuru sou desu yo",
+      "namespace": "parody",
+      "score": 0.9532175660133362,
+      "evidence": {
+        "matched_alias_form": "问题儿童都来自异世界?",
+        "compared_jm_form": "问题児たちが异世界から来るそうですよ?",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "啦啦队",
       "id": "female:cheerleader",
       "namespace": "female",
@@ -21172,6 +23396,34 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "夜明け前より瑠璃色な",
+      "id": "parody:yoake mae yori ruriiro na",
+      "namespace": "parody",
+      "score": 0.9534827470779419,
+      "evidence": {
+        "matched_alias_form": "yoake mae yori ruriiro na",
+        "compared_jm_form": "夜明け前より瑠璃色な",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "夢喰い",
+      "id": "parody:bakuman",
+      "namespace": "parody",
+      "score": 0.949679970741272,
+      "evidence": {
+        "matched_alias_form": "食夢者",
+        "compared_jm_form": "夢喰い",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "夢幻之星",
       "id": "parody:phantasy star online",
       "namespace": "parody",
@@ -21183,7 +23435,7 @@
           "parody:phantasy star"
         ],
         "supporting_aliases": [],
-        "semantic_concept_count": 3
+        "semantic_concept_count": 4
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -21199,7 +23451,23 @@
           "parody:phantasy star"
         ],
         "supporting_aliases": [],
-        "semantic_concept_count": 3
+        "semantic_concept_count": 4
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "夢幻之星",
+      "id": "parody:phantasy star zero",
+      "namespace": "parody",
+      "score": 0.9507511854171753,
+      "evidence": {
+        "matched_alias_form": "梦幻之星zero",
+        "compared_jm_form": "梦幻之星",
+        "normalized_alias_concepts": [
+          "parody:phantasy star"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 4
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -21586,6 +23854,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "天空の城ラピュタ",
+      "id": "parody:laputa castle in the sky",
+      "namespace": "parody",
+      "score": 0.9511881470680237,
+      "evidence": {
+        "matched_alias_form": "laputa castle in the sky",
+        "compared_jm_form": "天空の城ラピュタ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "天野めぐみはスキだらけ",
       "id": "parody:amano megumi ha sukidarake",
       "namespace": "parody",
@@ -21621,6 +23903,20 @@
       "evidence": {
         "matched_alias_form": "天降之物",
         "compared_jm_form": "天降",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "太空戰士7",
+      "id": "parody:final fantasy vii",
+      "namespace": "parody",
+      "score": 0.9500086307525635,
+      "evidence": {
+        "matched_alias_form": "最終幻想7",
+        "compared_jm_form": "太空戰士7",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -21712,6 +24008,34 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "奈叶",
+      "id": "parody:mahou shoujo lyrical nanoha",
+      "namespace": "parody",
+      "score": 0.9503023624420166,
+      "evidence": {
+        "matched_alias_form": "魔法少女奈叶",
+        "compared_jm_form": "奈叶",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "奈葉",
+      "id": "parody:mahou shoujo lyrical nanoha",
+      "namespace": "parody",
+      "score": 0.9503023624420166,
+      "evidence": {
+        "matched_alias_form": "魔法少女奈叶",
+        "compared_jm_form": "奈叶",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "女ryona",
       "id": "female:ryona",
       "namespace": "female",
@@ -21736,6 +24060,20 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "女友",
+      "id": "parody:kanojo no tomodachi",
+      "namespace": "parody",
+      "score": 0.9485031366348267,
+      "evidence": {
+        "matched_alias_form": "女友的朋友",
+        "compared_jm_form": "女友",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -21908,6 +24246,36 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "女朋友",
+      "id": "parody:kanojo no tomodachi",
+      "namespace": "parody",
+      "score": 0.9518852233886719,
+      "evidence": {
+        "matched_alias_form": "女友的朋友",
+        "compared_jm_form": "女朋友",
+        "normalized_alias_concepts": [
+          "character:girlfriend"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "女武神",
+      "id": "parody:ikusa otome valkyrie",
+      "namespace": "parody",
+      "score": 0.9512146711349487,
+      "evidence": {
+        "matched_alias_form": "战乙女瓦尔基里",
+        "compared_jm_form": "女武神",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "女武神驅動",
       "id": "parody:valkyrie drive",
       "namespace": "parody",
@@ -21982,6 +24350,52 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "女神",
+      "id": "parody:ah my goddess",
+      "namespace": "parody",
+      "score": 0.9535788297653198,
+      "evidence": {
+        "matched_alias_form": "我的女神",
+        "compared_jm_form": "女神",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "女神異聞錄",
+      "id": "parody:persona 3",
+      "namespace": "parody",
+      "score": 0.9484525918960571,
+      "evidence": {
+        "matched_alias_form": "女神异闻录3",
+        "compared_jm_form": "女神异闻录",
+        "normalized_alias_concepts": [
+          "parody:persona"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 4
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "女神異聞錄",
+      "id": "parody:persona 4",
+      "namespace": "parody",
+      "score": 0.951955258846283,
+      "evidence": {
+        "matched_alias_form": "女神异闻录4",
+        "compared_jm_form": "女神异闻录",
+        "normalized_alias_concepts": [
+          "parody:persona"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 4
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "女神異聞錄",
       "id": "parody:persona 5",
       "namespace": "parody",
@@ -21991,6 +24405,22 @@
         "compared_jm_form": "女神异闻录",
         "normalized_alias_concepts": [
           "parody:persona"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 4
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "女神異聞錄3",
+      "id": "parody:persona",
+      "namespace": "parody",
+      "score": 0.9484525918960571,
+      "evidence": {
+        "matched_alias_form": "女神异闻录",
+        "compared_jm_form": "女神异闻录3",
+        "normalized_alias_concepts": [
+          "parody:persona 3"
         ],
         "supporting_aliases": [],
         "semantic_concept_count": 2
@@ -22094,6 +24524,20 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "妖尾",
+      "id": "parody:fairy tail",
+      "namespace": "parody",
+      "score": 0.9524975419044495,
+      "evidence": {
+        "matched_alias_form": "妖精的尾巴",
+        "compared_jm_form": "妖尾",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -22308,6 +24752,34 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "子産み島",
+      "id": "parody:jutaijima",
+      "namespace": "parody",
+      "score": 0.9492079615592957,
+      "evidence": {
+        "matched_alias_form": "受胎島",
+        "compared_jm_form": "子産み島",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "孤獨のグルメ",
+      "id": "parody:kodoku no gourmet",
+      "namespace": "parody",
+      "score": 0.9493889808654785,
+      "evidence": {
+        "matched_alias_form": "kodoku no gourmet",
+        "compared_jm_form": "孤獨のグルメ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "学园黙示录",
       "id": "parody:highschool of the dead",
       "namespace": "parody",
@@ -22357,6 +24829,20 @@
       "evidence": {
         "matched_alias_form": "学园默示录",
         "compared_jm_form": "学园黙示录highschool_of_the_dead",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "學戦都市アスタ",
+      "id": "parody:gakusen toshi asterisk",
+      "namespace": "parody",
+      "score": 0.9535079002380371,
+      "evidence": {
+        "matched_alias_form": "學戰都市asterisk",
+        "compared_jm_form": "學戦都市アスタ",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -22600,6 +25086,20 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "害羞",
+      "id": "parody:shy",
+      "namespace": "parody",
+      "score": 0.9521612524986267,
+      "evidence": {
+        "matched_alias_form": "shy",
+        "compared_jm_form": "害羞",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -22850,6 +25350,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "対戦アイドル麻雀ファイナルロマンス2",
+      "id": "parody:final romance",
+      "namespace": "parody",
+      "score": 0.9534956216812134,
+      "evidence": {
+        "matched_alias_form": "對戰偶像麻雀:最終羅曼史",
+        "compared_jm_form": "対戦アイドル麻雀ファイナルロマンス2",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "対魔導學園35試験",
       "id": "parody:taimadou gakuen 35 shiken shoutai",
       "namespace": "parody",
@@ -22871,6 +25385,20 @@
       "evidence": {
         "matched_alias_form": "對魔忍阿莎姬",
         "compared_jm_form": "対魔忍アサギ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "対魔忍ユキカゼ",
+      "id": "parody:taimanin yukikaze",
+      "namespace": "parody",
+      "score": 0.9534631967544556,
+      "evidence": {
+        "matched_alias_form": "对魔忍雪风",
+        "compared_jm_form": "対魔忍ユキカゼ",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -22962,6 +25490,20 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "小林さんちのメイドラ",
+      "id": "parody:kobayashi-san-chi no maid dragon",
+      "namespace": "parody",
+      "score": 0.9512397050857544,
+      "evidence": {
+        "matched_alias_form": "小林家的龙女仆",
+        "compared_jm_form": "小林さんちのメイドラ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -23092,6 +25634,38 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "少女映画",
+      "id": "parody:video girl ai",
+      "namespace": "parody",
+      "score": 0.9539809226989746,
+      "evidence": {
+        "matched_alias_form": "电影少女",
+        "compared_jm_form": "少女映画",
+        "normalized_alias_concepts": [
+          "cosplayer:ai lei jiang"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "少女映畫",
+      "id": "parody:video girl ai",
+      "namespace": "parody",
+      "score": 0.9539809226989746,
+      "evidence": {
+        "matched_alias_form": "电影少女",
+        "compared_jm_form": "少女映画",
+        "normalized_alias_concepts": [
+          "cosplayer:ai lei jiang"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "少女映畫系列",
       "id": "cosplayer:ai lei jiang",
       "namespace": "cosplayer",
@@ -23102,6 +25676,22 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "少女映畵",
+      "id": "parody:video girl ai",
+      "namespace": "parody",
+      "score": 0.9539809226989746,
+      "evidence": {
+        "matched_alias_form": "电影少女",
+        "compared_jm_form": "少女映画",
+        "normalized_alias_concepts": [
+          "cosplayer:ai lei jiang"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -23130,6 +25720,34 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "少女神秘學",
+      "id": "parody:shoujo mahou gaku little witch romanesque",
+      "namespace": "parody",
+      "score": 0.9537646770477295,
+      "evidence": {
+        "matched_alias_form": "少女魔法學",
+        "compared_jm_form": "少女神秘學",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "少女福爾摩斯",
+      "id": "parody:tantei opera milky holmes",
+      "namespace": "parody",
+      "score": 0.9486391544342041,
+      "evidence": {
+        "matched_alias_form": "侦探歌剧 少女福尔摩斯🔎",
+        "compared_jm_form": "少女福尔摩斯",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -23172,6 +25790,20 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 3
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "少女革命計畫",
+      "id": "parody:revolutionary girl utena",
+      "namespace": "parody",
+      "score": 0.9505044221878052,
+      "evidence": {
+        "matched_alias_form": "少女革命",
+        "compared_jm_form": "少女革命計畫",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -24581,6 +27213,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "怪物女孩図鑑",
+      "id": "parody:mamono musume zukan",
+      "namespace": "parody",
+      "score": 0.9514583349227905,
+      "evidence": {
+        "matched_alias_form": "魔物娘图鉴",
+        "compared_jm_form": "怪物女孩図鉴",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "怪物女孩图鑑",
       "id": "parody:mamono musume zukan",
       "namespace": "parody",
@@ -24605,6 +27251,20 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "怪物娘",
+      "id": "parody:kaiju girls",
+      "namespace": "parody",
+      "score": 0.9527851343154907,
+      "evidence": {
+        "matched_alias_form": "怪兽娘",
+        "compared_jm_form": "怪物娘",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -24686,6 +27346,20 @@
       "evidence": {
         "matched_alias_form": "怪盜joker",
         "compared_jm_form": "怪盗乔克",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "怪盜ジョ",
+      "id": "parody:kaitou joker",
+      "namespace": "parody",
+      "score": 0.9505746364593506,
+      "evidence": {
+        "matched_alias_form": "怪盗joker",
+        "compared_jm_form": "怪盗ジョ",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -24791,6 +27465,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "悪魔のリドル",
+      "id": "parody:akuma no riddle",
+      "namespace": "parody",
+      "score": 0.9494773149490356,
+      "evidence": {
+        "matched_alias_form": "恶魔之谜",
+        "compared_jm_form": "悪魔のリドル",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "情趣玩具",
       "id": "female:sex toys",
       "namespace": "female",
@@ -24861,6 +27549,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "惡魔奶爸",
+      "id": "parody:beelzebub",
+      "namespace": "parody",
+      "score": 0.950972318649292,
+      "evidence": {
+        "matched_alias_form": "魔王奶爸",
+        "compared_jm_form": "恶魔奶爸",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "惡魔高校",
       "id": "parody:highschool dxd",
       "namespace": "parody",
@@ -24868,6 +27570,20 @@
       "evidence": {
         "matched_alias_form": "惡魔高校d×d",
         "compared_jm_form": "惡魔高校",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "愛され姉妹",
+      "id": "parody:ai shimai",
+      "namespace": "parody",
+      "score": 0.949824333190918,
+      "evidence": {
+        "matched_alias_form": "愛姐妹",
+        "compared_jm_form": "愛され姉妹",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -25356,6 +28072,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "戦國無雙4",
+      "id": "parody:samurai warriors",
+      "namespace": "parody",
+      "score": 0.9488541483879089,
+      "evidence": {
+        "matched_alias_form": "战国无双",
+        "compared_jm_form": "戦国无双4",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "戦場",
       "id": "parody:battlefield",
       "namespace": "parody",
@@ -25465,7 +28195,23 @@
           "parody:valkyria chronicles"
         ],
         "supporting_aliases": [],
-        "semantic_concept_count": 2
+        "semantic_concept_count": 3
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "戰場女武神",
+      "id": "parody:valkyria chronicles 3",
+      "namespace": "parody",
+      "score": 0.9523473978042603,
+      "evidence": {
+        "matched_alias_form": "战场女武神3",
+        "compared_jm_form": "战场女武神",
+        "normalized_alias_concepts": [
+          "parody:valkyria chronicles"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 3
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -26294,6 +29040,22 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "數碼寶貝",
+      "id": "parody:digimon adventure",
+      "namespace": "parody",
+      "score": 0.9493551254272461,
+      "evidence": {
+        "matched_alias_form": "数码宝贝大冒险",
+        "compared_jm_form": "数码宝贝",
+        "normalized_alias_concepts": [
+          "parody:digimon"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "文字說明",
       "id": "other:caption",
       "namespace": "other",
@@ -26484,6 +29246,20 @@
       "evidence": {
         "matched_alias_form": "无修正",
         "compared_jm_form": "无修",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "日常篇",
+      "id": "parody:nichijou",
+      "namespace": "parody",
+      "score": 0.9538944363594055,
+      "evidence": {
+        "matched_alias_form": "日常",
+        "compared_jm_form": "日常篇",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -26832,6 +29608,20 @@
     },
     {
       "name": "最終幻想VII",
+      "id": "parody:final fantasy",
+      "namespace": "parody",
+      "score": 0.9485055208206177,
+      "evidence": {
+        "matched_alias_form": "最终幻想",
+        "compared_jm_form": "最终幻想vii",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "最終幻想VII",
       "id": "parody:final fantasy vii",
       "namespace": "parody",
       "score": 0.9886817336082458,
@@ -26840,7 +29630,7 @@
         "compared_jm_form": "最終幻想vii",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 2
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -26944,6 +29734,20 @@
     },
     {
       "name": "机战少女",
+      "id": "parody:alice gear aegis",
+      "namespace": "parody",
+      "score": 0.9487997889518738,
+      "evidence": {
+        "matched_alias_form": "机战少女alice",
+        "compared_jm_form": "机战少女",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "机战少女",
       "id": "parody:frame arms girl",
       "namespace": "parody",
       "score": 0.9676260948181152,
@@ -26952,7 +29756,7 @@
         "compared_jm_form": "机战少女",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 2
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -27099,6 +29903,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "東方",
+      "id": "parody:touhou project",
+      "namespace": "parody",
+      "score": 0.952797532081604,
+      "evidence": {
+        "matched_alias_form": "东方project",
+        "compared_jm_form": "東方",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "東方projec",
       "id": "parody:touhou project",
       "namespace": "parody",
@@ -27148,6 +29966,20 @@
       "evidence": {
         "matched_alias_form": "東方project",
         "compared_jm_form": "東方プロジェクト",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "果然我的青春戀愛喜劇搞錯了",
+      "id": "parody:yahari ore no seishun love come wa machigatteiru",
+      "namespace": "parody",
+      "score": 0.9524888396263123,
+      "evidence": {
+        "matched_alias_form": "我的青春戀愛物語果然有問題",
+        "compared_jm_form": "果然我的青春戀愛喜劇搞錯了",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -27253,6 +30085,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "棋靈王",
+      "id": "parody:hikaru no go",
+      "namespace": "parody",
+      "score": 0.9490802884101868,
+      "evidence": {
+        "matched_alias_form": "棋魂",
+        "compared_jm_form": "棋灵王",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "棕色塵埃2",
       "id": "parody:brave nine",
       "namespace": "parody",
@@ -27260,6 +30106,34 @@
       "evidence": {
         "matched_alias_form": "棕色尘埃",
         "compared_jm_form": "棕色尘埃2",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "棺姫のチャイカ",
+      "id": "parody:hitsugi no chaika",
+      "namespace": "parody",
+      "score": 0.9489679336547852,
+      "evidence": {
+        "matched_alias_form": "棺姬嘉依卡",
+        "compared_jm_form": "棺姫のチャイカ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "棺姫チャイカ",
+      "id": "parody:hitsugi no chaika",
+      "namespace": "parody",
+      "score": 0.9539564251899719,
+      "evidence": {
+        "matched_alias_form": "棺姬嘉依卡",
+        "compared_jm_form": "棺姫チャイカ",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -27526,6 +30400,20 @@
       "evidence": {
         "matched_alias_form": "機動戰艦撫子",
         "compared_jm_form": "机动戦舰ナデシコ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "機動戰士",
+      "id": "parody:mobile suit gundam",
+      "namespace": "parody",
+      "score": 0.9504101872444153,
+      "evidence": {
+        "matched_alias_form": "機動戰士高達",
+        "compared_jm_form": "機動戰士",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -28515,6 +31403,22 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "涼宮春日",
+      "id": "parody:the melancholy of haruhi suzumiya",
+      "namespace": "parody",
+      "score": 0.9507193565368652,
+      "evidence": {
+        "matched_alias_form": "凉宫春日的忧郁",
+        "compared_jm_form": "凉宫春日",
+        "normalized_alias_concepts": [
+          "character:haruhi suzumiya"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "淫妖蟲蝕",
       "id": "parody:inyouchuu",
       "namespace": "parody",
@@ -28609,6 +31513,34 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 3
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "淫魔聖伝",
+      "id": "parody:shinseiki inma seiden",
+      "namespace": "parody",
+      "score": 0.9518073797225952,
+      "evidence": {
+        "matched_alias_form": "新世紀淫魔聖傳",
+        "compared_jm_form": "淫魔聖伝",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "淫魔降臨デビル",
+      "id": "parody:inma kourin devil carnival",
+      "namespace": "parody",
+      "score": 0.952850341796875,
+      "evidence": {
+        "matched_alias_form": "淫魔降临devil carnival",
+        "compared_jm_form": "淫魔降临デビル",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -28837,6 +31769,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "瀬戸以外の花嫁",
+      "id": "parody:seto no hanayome",
+      "namespace": "parody",
+      "score": 0.9516026973724365,
+      "evidence": {
+        "matched_alias_form": "濑户的花嫁",
+        "compared_jm_form": "瀬戸以外の花嫁",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "火影",
       "id": "parody:naruto",
       "namespace": "parody",
@@ -29020,6 +31966,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "無彩限のファントム・ワールド",
+      "id": "parody:myriad colors phantom world",
+      "namespace": "parody",
+      "score": 0.9491837620735168,
+      "evidence": {
+        "matched_alias_form": "myriad colors phantom world",
+        "compared_jm_form": "無彩限のファントム・ワールド",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "無彩限的幻影世界",
       "id": "parody:myriad colors phantom world",
       "namespace": "parody",
@@ -29055,6 +32015,20 @@
       "evidence": {
         "matched_alias_form": "无邪气乐园",
         "compared_jm_form": "无邪気の楽园",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "無限のフロンティア",
+      "id": "parody:endless frontier",
+      "namespace": "parody",
+      "score": 0.9521389007568359,
+      "evidence": {
+        "matched_alias_form": "endless frontier",
+        "compared_jm_form": "無限のフロンティア",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -29384,6 +32358,20 @@
       "evidence": {
         "matched_alias_form": "化物语",
         "compared_jm_form": "物语",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "物语系列",
+      "id": "parody:bakemonogatari",
+      "namespace": "parody",
+      "score": 0.9484726190567017,
+      "evidence": {
+        "matched_alias_form": "化物语",
+        "compared_jm_form": "物语系列",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -29875,6 +32863,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "王zexal",
+      "id": "parody:yu-gi-oh zexal",
+      "namespace": "parody",
+      "score": 0.9499421715736389,
+      "evidence": {
+        "matched_alias_form": "游戏王zexal",
+        "compared_jm_form": "王zexal",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "王冠",
       "id": "female:crown",
       "namespace": "female",
@@ -30242,7 +33244,23 @@
           "parody:xenoblade chronicles 2"
         ],
         "supporting_aliases": [],
-        "semantic_concept_count": 2
+        "semantic_concept_count": 3
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "異度之刃2",
+      "id": "parody:xenoblade x",
+      "namespace": "parody",
+      "score": 0.9494257569313049,
+      "evidence": {
+        "matched_alias_form": "异度之刃x",
+        "compared_jm_form": "异度之刃2",
+        "normalized_alias_concepts": [
+          "parody:xenoblade chronicles 2"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 3
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -30284,7 +33302,21 @@
         "compared_jm_form": "异度神剑2",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "異度神劍2",
+      "id": "parody:xenoblade chronicles 3",
+      "namespace": "parody",
+      "score": 0.9493070840835571,
+      "evidence": {
+        "matched_alias_form": "异度神剑3",
+        "compared_jm_form": "异度神剑2",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -30610,6 +33642,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "真剣で私に戀しなさい",
+      "id": "parody:maji de watashi ni koi shinasai",
+      "namespace": "parody",
+      "score": 0.950425922870636,
+      "evidence": {
+        "matched_alias_form": "請認真的和我戀愛",
+        "compared_jm_form": "真剣で私に恋しなさい",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "眠り姫",
       "id": "parody:sleeping beauty",
       "namespace": "parody",
@@ -30868,6 +33914,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "神のみぞ知るセカイ",
+      "id": "parody:the world god only knows",
+      "namespace": "parody",
+      "score": 0.9520586729049683,
+      "evidence": {
+        "matched_alias_form": "the world god only knows",
+        "compared_jm_form": "神のみぞ知るセカイ",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "神乐坂真冬",
       "id": "cosplayer:kagurazaka mafuyu",
       "namespace": "cosplayer",
@@ -30910,6 +33970,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "神奇寳貝",
+      "id": "parody:pokemon",
+      "namespace": "parody",
+      "score": 0.9507268071174622,
+      "evidence": {
+        "matched_alias_form": "寶可夢",
+        "compared_jm_form": "神奇寳貝",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "神奇寶貝",
       "id": "parody:pokemon",
       "namespace": "parody",
@@ -30931,6 +34005,20 @@
       "evidence": {
         "matched_alias_form": "kamihime project",
         "compared_jm_form": "神姫project",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "神撃のバハムート",
+      "id": "parody:rage of bahamut",
+      "namespace": "parody",
+      "score": 0.9484915733337402,
+      "evidence": {
+        "matched_alias_form": "rage of bahamut",
+        "compared_jm_form": "神撃のバハムート",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -31050,6 +34138,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "禁獄學園",
+      "id": "parody:prison school",
+      "namespace": "parody",
+      "score": 0.9491115212440491,
+      "evidence": {
+        "matched_alias_form": "监狱学园",
+        "compared_jm_form": "禁狱学园",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "禦城プロジェクト～CASTLE",
       "id": "parody:oshiro project",
       "namespace": "parody",
@@ -31057,6 +34159,20 @@
       "evidence": {
         "matched_alias_form": "御城少女project",
         "compared_jm_form": "御城プロジェクト~castle",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "私に天使が舞い降りた",
+      "id": "parody:watashi ni tenshi ga maiorita",
+      "namespace": "parody",
+      "score": 0.9497031569480896,
+      "evidence": {
+        "matched_alias_form": "天使降臨到我身邊!",
+        "compared_jm_form": "私に天使が舞い降りた",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -32639,6 +35755,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "美少女戦士セーラーム",
+      "id": "parody:sailor moon",
+      "namespace": "parody",
+      "score": 0.9484829902648926,
+      "evidence": {
+        "matched_alias_form": "美少女战士",
+        "compared_jm_form": "美少女戦士セーラーム",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "美少女戦士セーラームーン",
       "id": "parody:sailor moon",
       "namespace": "parody",
@@ -32660,6 +35790,20 @@
       "evidence": {
         "matched_alias_form": "少女革命",
         "compared_jm_form": "美少女革命",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "美少女騎士",
+      "id": "parody:flower knight girl",
+      "namespace": "parody",
+      "score": 0.9483989477157593,
+      "evidence": {
+        "matched_alias_form": "美少女花骑士",
+        "compared_jm_form": "美少女骑士",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -34174,6 +37318,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "若おかみは小學生",
+      "id": "parody:waka okami wa shougakusei",
+      "namespace": "parody",
+      "score": 0.9498388767242432,
+      "evidence": {
+        "matched_alias_form": "waka okami wa shougakusei",
+        "compared_jm_form": "若おかみは小學生",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "英雄伝説",
       "id": "parody:the legend of heroes",
       "namespace": "parody",
@@ -34336,6 +37494,20 @@
       "evidence": {
         "matched_alias_form": "落第騎士英雄譚",
         "compared_jm_form": "落第騎士の英雄譚)",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "落第騎士英雄譚、學戰",
+      "id": "parody:rakudai kishi no cavalry",
+      "namespace": "parody",
+      "score": 0.951348602771759,
+      "evidence": {
+        "matched_alias_form": "落第骑士英雄谭",
+        "compared_jm_form": "落第骑士英雄谭、学战",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -35145,6 +38317,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "調和",
+      "id": "parody:harmonia",
+      "namespace": "parody",
+      "score": 0.9515156149864197,
+      "evidence": {
+        "matched_alias_form": "harmonia",
+        "compared_jm_form": "調和",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "調教中",
       "id": "female:bdsm",
       "namespace": "female",
@@ -35341,6 +38527,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "貓眼",
+      "id": "parody:cats eye",
+      "namespace": "parody",
+      "score": 0.9504052400588989,
+      "evidence": {
+        "matched_alias_form": "cats eye",
+        "compared_jm_form": "猫眼",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "貓貓fight",
       "id": "female:catfight",
       "namespace": "female",
@@ -35509,6 +38709,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "賭ケグルイ)",
+      "id": "parody:kakegurui",
+      "namespace": "parody",
+      "score": 0.9511755704879761,
+      "evidence": {
+        "matched_alias_form": "kakegurui",
+        "compared_jm_form": "赌ケグルイ)",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "贞操逆转",
       "id": "parody:teisou gyakuten sekai",
       "namespace": "parody",
@@ -35537,6 +38751,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "赤ずきんちゃん——小紅帽",
+      "id": "parody:little red riding hood",
+      "namespace": "parody",
+      "score": 0.9502314925193787,
+      "evidence": {
+        "matched_alias_form": "小紅帽",
+        "compared_jm_form": "赤ずきんちゃん——小紅帽",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "超gals",
       "id": "parody:super gals",
       "namespace": "parody",
@@ -35544,6 +38772,20 @@
       "evidence": {
         "matched_alias_form": "super gals",
         "compared_jm_form": "超gals",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "超人特攻隊",
+      "id": "parody:the incredibles",
+      "namespace": "parody",
+      "score": 0.9514394402503967,
+      "evidence": {
+        "matched_alias_form": "超人總動員",
+        "compared_jm_form": "超人特攻隊",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -35707,6 +38949,20 @@
         ],
         "supporting_aliases": [],
         "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "超次元遊戲",
+      "id": "parody:hyperdimension neptunia",
+      "namespace": "parody",
+      "score": 0.9505161046981812,
+      "evidence": {
+        "matched_alias_form": "超次元遊戲:海王星🎮",
+        "compared_jm_form": "超次元遊戲",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -36159,6 +39415,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "転生したらスライムだった件",
+      "id": "parody:tensei shitara slime datta ken",
+      "namespace": "parody",
+      "score": 0.9492931365966797,
+      "evidence": {
+        "matched_alias_form": "tensei shitara slime datta ken",
+        "compared_jm_form": "転生したらスライムだった件",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "輝夜姬想讓人告白",
       "id": "parody:kaguya-sama wa kokurasetai",
       "namespace": "parody",
@@ -36421,6 +39691,20 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 3
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "转生史莱姆",
+      "id": "parody:tensei shitara slime datta ken",
+      "namespace": "parody",
+      "score": 0.9485155344009399,
+      "evidence": {
+        "matched_alias_form": "关于我转生变成史莱姆这档事",
+        "compared_jm_form": "转生史莱姆",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -36745,6 +40029,20 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "通常攻撃が全體攻撃で二回攻撃のお母さんは",
+      "id": "parody:tsujou kougeki ga zentai kougeki de 2-kai kougeki no okaasan wa suki desu ka",
+      "namespace": "parody",
+      "score": 0.953088641166687,
+      "evidence": {
+        "matched_alias_form": "普通攻击是全体二连击,这样的妈妈你喜欢吗?",
+        "compared_jm_form": "通常攻撃が全体攻撃で二回攻撃のお母さんは",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -37229,6 +40527,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "遊☆戯☆王",
+      "id": "parody:yu-gi-oh",
+      "namespace": "parody",
+      "score": 0.948531985282898,
+      "evidence": {
+        "matched_alias_form": "遊戲王",
+        "compared_jm_form": "遊☆戯☆王",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "遊戯王",
       "id": "parody:yu-gi-oh",
       "namespace": "parody",
@@ -37488,6 +40800,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "銀時",
+      "id": "parody:gintama",
+      "namespace": "parody",
+      "score": 0.9521404504776001,
+      "evidence": {
+        "matched_alias_form": "银魂",
+        "compared_jm_form": "银时",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "銀河機攻隊マジェスティックプリンス",
       "id": "parody:majestic prince",
       "namespace": "parody",
@@ -37579,6 +40905,20 @@
       "evidence": {
         "matched_alias_form": "機動戰士高達 鐵血的孤兒",
         "compared_jm_form": "鐵血孤兒",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "鐵金剛少女Z",
+      "id": "parody:robot girls z",
+      "namespace": "parody",
+      "score": 0.9530363082885742,
+      "evidence": {
+        "matched_alias_form": "機器人少女z",
+        "compared_jm_form": "鐵金剛少女z",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -37904,6 +41244,20 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "閃亂",
+      "id": "parody:senran kagura",
+      "namespace": "parody",
+      "score": 0.9500757455825806,
+      "evidence": {
+        "matched_alias_form": "閃亂神樂",
+        "compared_jm_form": "閃亂",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -38335,6 +41689,20 @@
       "evidence": {
         "matched_alias_form": "males only",
         "compared_jm_form": "只有男性",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "隻狼",
+      "id": "parody:sekiro shadows die twice",
+      "namespace": "parody",
+      "score": 0.9527376890182495,
+      "evidence": {
+        "matched_alias_form": "只狼:影逝二度",
+        "compared_jm_form": "只狼",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -38785,6 +42153,22 @@
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "電池",
+      "id": "parody:battery",
+      "namespace": "parody",
+      "score": 0.953264057636261,
+      "evidence": {
+        "matched_alias_form": "battery",
+        "compared_jm_form": "電池",
+        "normalized_alias_concepts": [
+          "artist:denchi"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
       },
       "acceptance": "score_at_or_above_threshold"
     },
@@ -39589,6 +42973,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "高等精靈×高中",
+      "id": "parody:monster high",
+      "namespace": "parody",
+      "score": 0.9491545557975769,
+      "evidence": {
+        "matched_alias_form": "精灵高中",
+        "compared_jm_form": "高等精灵×高中",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "高跟靴",
       "id": "female:thigh high boots",
       "namespace": "female",
@@ -39861,6 +43259,23 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "魔法少女",
+      "id": "parody:mahou shoujo ai",
+      "namespace": "parody",
+      "score": 0.9494314193725586,
+      "evidence": {
+        "matched_alias_form": "魔法少女愛",
+        "compared_jm_form": "魔法少女",
+        "normalized_alias_concepts": [
+          "female:magical girl",
+          "male:magical girl"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 3
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "魔法少女1",
       "id": "female:magical girl",
       "namespace": "female",
@@ -40099,6 +43514,22 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "魔物娘",
+      "id": "parody:mamono musume zukan",
+      "namespace": "parody",
+      "score": 0.9503603577613831,
+      "evidence": {
+        "matched_alias_form": "魔物娘图鉴",
+        "compared_jm_form": "魔物娘",
+        "normalized_alias_concepts": [
+          "female:monster girl"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "魔物娘服飾",
       "id": "female:monster girl",
       "namespace": "female",
@@ -40148,6 +43579,20 @@
       "evidence": {
         "matched_alias_form": "makai tenshi jibril",
         "compared_jm_form": "魔界天使ジブリール",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "魔界戦記ディスガイア",
+      "id": "parody:disgaea",
+      "namespace": "parody",
+      "score": 0.9535243511199951,
+      "evidence": {
+        "matched_alias_form": "魔界战记",
+        "compared_jm_form": "魔界戦记ディスガイア",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -40536,6 +43981,20 @@
       "acceptance": "score_at_or_above_threshold"
     },
     {
+      "name": "黑色宣告",
+      "id": "parody:schwarzesmarken",
+      "namespace": "parody",
+      "score": 0.95224928855896,
+      "evidence": {
+        "matched_alias_form": "黑之宣告",
+        "compared_jm_form": "黑色宣告",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
       "name": "黑連褲襪",
       "id": "female:pantyhose",
       "namespace": "female",
@@ -40711,6 +44170,36 @@
       "evidence": {
         "matched_alias_form": "小林家的龍女僕",
         "compared_jm_form": "龍女仆",
+        "normalized_alias_concepts": [],
+        "supporting_aliases": [],
+        "semantic_concept_count": 1
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "龍珠",
+      "id": "parody:dragon ball z",
+      "namespace": "parody",
+      "score": 0.9486052989959717,
+      "evidence": {
+        "matched_alias_form": "龙珠z",
+        "compared_jm_form": "龙珠",
+        "normalized_alias_concepts": [
+          "parody:dragon ball"
+        ],
+        "supporting_aliases": [],
+        "semantic_concept_count": 2
+      },
+      "acceptance": "score_at_or_above_threshold"
+    },
+    {
+      "name": "龍貓山的龍貓",
+      "id": "parody:my neighbor totoro",
+      "namespace": "parody",
+      "score": 0.9511109590530396,
+      "evidence": {
+        "matched_alias_form": "龙猫",
+        "compared_jm_form": "龙猫山的龙猫",
         "normalized_alias_concepts": [],
         "supporting_aliases": [],
         "semantic_concept_count": 1
@@ -43645,7 +47134,7 @@
             "text": "frozen"
           }
         ],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 2
       }
     },
     {
@@ -43739,7 +47228,7 @@
             "text": "gundam"
           }
         ],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 2
       }
     },
     {
@@ -44474,7 +47963,7 @@
             "text": "LoveLive!"
           }
         ],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 2
       }
     },
     {
@@ -46688,7 +50177,7 @@
             "text": "aikatsu"
           }
         ],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 2
       }
     },
     {
@@ -48557,7 +52046,7 @@
             "text": "frozen"
           }
         ],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 2
       }
     },
     {
@@ -48889,7 +52378,7 @@
             "text": "gundam"
           }
         ],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 2
       }
     },
     {
@@ -61621,7 +65110,7 @@
             "text": "夢幻之星"
           }
         ],
-        "semantic_concept_count": 3
+        "semantic_concept_count": 4
       }
     },
     {
@@ -63233,7 +66722,7 @@
             "text": "女神異聞錄"
           }
         ],
-        "semantic_concept_count": 2
+        "semantic_concept_count": 4
       }
     },
     {
@@ -63261,7 +66750,7 @@
             "text": "女神異聞錄3"
           }
         ],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 2
       }
     },
     {
@@ -68023,7 +71512,7 @@
             "text": "戰場女武神"
           }
         ],
-        "semantic_concept_count": 2
+        "semantic_concept_count": 3
       }
     },
     {
@@ -70065,7 +73554,7 @@
             "text": "數碼寶貝"
           }
         ],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 2
       }
     },
     {
@@ -76628,7 +80117,7 @@
             "text": "異度之刃2"
           }
         ],
-        "semantic_concept_count": 2
+        "semantic_concept_count": 3
       }
     },
     {
@@ -91731,7 +95220,7 @@
             "text": "龍珠"
           }
         ],
-        "semantic_concept_count": 1
+        "semantic_concept_count": 2
       }
     },
     {

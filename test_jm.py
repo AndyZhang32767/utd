@@ -63,8 +63,8 @@ class JMTests(unittest.TestCase):
 
     def test_semantic_threshold_and_shared_native_id(self):
         self.add_semantic_fixture()
-        document = dict(model='fixture', threshold=jm.SEMANTIC_THRESHOLD, matches=[
-            dict(name='【作品甲】', id='parody:c', namespace='parody', score=0.954),
+        document = dict(model='fixture', thresholds=jm.SEMANTIC_THRESHOLDS, matches=[
+            dict(name='【作品甲】', id='parody:c', namespace='parody', score=0.948280),
             dict(name='示例 标籤', id='female:sample', namespace='female', score=0.96),
         ])
         jm.install_semantic(self.db, utd.fold, document)
@@ -79,14 +79,14 @@ class JMTests(unittest.TestCase):
         self.assertEqual(result['results'][0]['targets'], [
             dict(name='示例 标籤', namespace='tag', kind='semantic', lossy=False),
         ])
-        document['matches'][0]['score'] = 0.953999
+        document['matches'][0]['score'] = 0.948279
         with self.assertRaises(ValueError):
             jm.install_semantic(self.db, utd.fold, document)
 
     def test_semantic_filter_and_coverage(self):
         self.add_semantic_fixture()
         scores = {
-            '【作品甲】': {'parody:c': (0.954, '【作品甲】', '作品甲!')},
+            '【作品甲】': {'parody:c': (0.948280, '【作品甲】', '作品甲!')},
             '作品甲': {'parody:c': (0.99, '作品甲', '作品甲!')},
             '示例 标籤': {'female:sample': (0.953999, '示例 标籤', '示例標籤')},
             '误判标签': {'language:chinese': (0.99, '误判标签', '中文')},
@@ -113,7 +113,7 @@ class JMTests(unittest.TestCase):
         matches, _, review = classify(self.db, scores)
         self.assertFalse(review)
         self.assertEqual(len(matches), 3)
-        document = dict(model='fixture', threshold=jm.SEMANTIC_THRESHOLD, matches=matches)
+        document = dict(model='fixture', thresholds=jm.SEMANTIC_THRESHOLDS, matches=matches)
         jm.install_semantic(self.db, utd.fold, document)
         self.assertEqual({row[0] for row in self.db.execute(
             "SELECT id FROM native WHERE site='jm' AND name='误判标签'"
@@ -125,7 +125,7 @@ class JMTests(unittest.TestCase):
 
     def test_export_jm_ignore(self):
         self.add_semantic_fixture()
-        jm.install_semantic(self.db, utd.fold, dict(model='fixture', threshold=jm.SEMANTIC_THRESHOLD,
+        jm.install_semantic(self.db, utd.fold, dict(model='fixture', thresholds=jm.SEMANTIC_THRESHOLDS,
             matches=[dict(name='【作品甲】', id='parody:c', namespace='parody', score=0.96)]))
         # A source author with the same spelling is independent of the raw tag.
         self.db.execute("INSERT INTO native VALUES('jm','artist','同名标签','artist:a','translation')")

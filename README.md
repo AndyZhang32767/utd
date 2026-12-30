@@ -144,7 +144,7 @@ python utd.py convert auto jm '龙王的工作！'
 
 全量匹配把 JM 快照中每个原始标签同时与 UTD 的普通标签和原作比对。普通标签包括 `female`、`male`、`mixed`、`other`、`cosplayer`、`location` 和 `language`，在 JM 侧统一为 `tag`。原作为 `parody`。现有角色和作者关联照常恢复。
 
-比对使用词库已有的简中、繁中、日文别名及含罗马字的原始键和别名，也比较简繁折叠形式。同一 JM 拼写与同一 UTD 概念比较多个形式时，保留最高余弦分数。达到 0.954 的匹配写入 `native`，新增关联标记为 `semantic`。已有精确关联全部保留。不同 UTD 概念 ID 可以共享同一个 JM 拼写。语言特例继续限制 `language:chinese` 只绑定原词「中文」。
+比对使用词库已有的简中、繁中、日文别名及含罗马字的原始键和别名，也比较简繁折叠形式。同一 JM 拼写与同一 UTD 概念比较多个形式时，保留最高余弦分数。普通标签达到 0.954、原作达到 0.948280 的匹配写入 `native`，新增关联标记为 `semantic`。已有精确关联全部保留。不同 UTD 概念 ID 可以共享同一个 JM 拼写。语言特例继续限制 `language:chinese` 只绑定原词「中文」。
 
 - `snapshot/jm-semantic.json` 包含达到阈值的语义关联、达到门槛的现有精确关联、模型和统计。
 - `snapshot/jm-semantic-review.jsonl` 包含达到门槛但受拼写特例限制的候选。每行记录 JM 原始拼写、UTD 概念 ID 和命名空间、相似度、比对形式、别名证据及待审原因。

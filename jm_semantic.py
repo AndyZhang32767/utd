@@ -199,8 +199,9 @@ def collect_scores(owners, originals, vectors, positions):
     title_vectors = vectors[[positions[title] for title in titles]]
     forms = sorted(originals)
     best = defaultdict(dict)
-    threshold = np.float32(jm.SEMANTIC_THRESHOLD)
-    if float(threshold) < jm.SEMANTIC_THRESHOLD:
+    minimum_score = min(jm.SEMANTIC_THRESHOLDS.values())
+    threshold = np.float32(minimum_score)
+    if float(threshold) < minimum_score:
         threshold = np.nextafter(threshold, np.float32(np.inf))
     for start in range(0, len(forms), 256):
         batch = forms[start:start + 256]
@@ -229,10 +230,12 @@ def classify(db, scores):
 
     matches, exact_candidates, review = [], [], []
     for name, candidates in sorted(scores.items()):
+        candidates = {uid: hit for uid, hit in candidates.items()
+                      if hit[0] >= jm.SEMANTIC_THRESHOLDS[jm.semantic_namespace(uid.partition(':')[0])]}
+        tag_score = jm.SEMANTIC_THRESHOLDS['tag']
+        tag_threshold_count = sum(hit[0] >= tag_score for hit in candidates.values())
         corroboration = aliases.get(jm.semantic_alias_key(utd.fold(name)), {})
         for uid, (score, query_form, alias_form) in sorted(candidates.items()):
-            if score < jm.SEMANTIC_THRESHOLD:
-                continue
             ns = uid.split(':', 1)[0]
             alias_ids = sorted(corroboration)
             evidence = {
@@ -245,7 +248,9 @@ def classify(db, scores):
                 ],
             }
             row = dict(name=name, id=uid, namespace=ns, score=score, evidence=evidence)
-            evidence['semantic_concept_count'] = len(candidates)
+            # Count competitors at the same threshold as the current match.
+            evidence['semantic_concept_count'] = (len(candidates) if ns == 'parody'
+                                                  else tag_threshold_count)
             if uid in exact[name]:
                 exact_candidates.append(row)
                 continue
@@ -347,7 +352,7 @@ def main():
     write_review(review_path, review)
     write_json(jm.SEMANTIC, {
         **model,
-        'threshold': jm.SEMANTIC_THRESHOLD,
+        'thresholds': jm.SEMANTIC_THRESHOLDS,
         'snapshot_sha256': utd.digest(jm.snapshot_bytes()),
         'utd_snapshot_sha256': utd.digest((utd.OUT / 'utd.jsonl').read_bytes()),
         'review_file': review_path.name,

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 ARTISTS = ROOT / 'snapshot' / 'ja-artists.json'
 SOURCE = ROOT / 'jm-source.json'
 SEMANTIC = ROOT / 'snapshot' / 'jm-semantic.json'
-SEMANTIC_THRESHOLD = 0.954
+SEMANTIC_THRESHOLDS = {'tag': 0.954, 'parody': 0.948280}
 TYPOGRAPHIC_MARKS = str.maketrans({'‐': '-', '‑': '-', '’': "'", '‘': "'", '・': '·'})
 CJK_SPACE = re.compile(r'(?<=[㐀-鿿぀-ヿ]) (?=[㐀-鿿぀-ヿ])')
 ORIGIN = 'heat-harvester:data-2026-12-14'
@@ -62,14 +62,12 @@ def semantic_namespace(concept_ns):
 
 
 def install_semantic(db, fold, document):
-    if document['threshold'] != SEMANTIC_THRESHOLD:
-        raise ValueError('Unexpected JM semantic threshold')
+    if document['thresholds'] != SEMANTIC_THRESHOLDS:
+        raise ValueError('Unexpected JM semantic thresholds')
     sources = json.dumps([ORIGIN + ':jm_tags.csv.gz:tag', 'embedding:' + document['model']])
     seen = set()
     for row in document['matches']:
         name, uid, score = row['name'], row['id'], row['score']
-        if not math.isfinite(score) or not SEMANTIC_THRESHOLD <= score <= 1:
-            raise ValueError('JM semantic match outside accepted range')
         if (name, uid) in seen or (uid == 'language:chinese' and name != '中文'):
             raise ValueError('Conflicting JM semantic match')
         seen.add((name, uid))
@@ -79,6 +77,8 @@ def install_semantic(db, fold, document):
         if concept is None or row['namespace'] != concept[0]:
             raise ValueError('JM semantic match has an unknown or inconsistent concept ID')
         ns = semantic_namespace(concept[0])
+        if not math.isfinite(score) or not SEMANTIC_THRESHOLDS[ns] <= score <= 1:
+            raise ValueError('JM semantic match outside accepted range')
         key = fold(name)
         if db.execute("""
             SELECT 1 FROM native WHERE site='jm' AND ns=? AND name=? AND id=?
