@@ -12,13 +12,13 @@ ROOT = Path(__file__).resolve().parent
 ARTISTS = ROOT / 'snapshot' / 'ja-artists.json'
 SOURCE = ROOT / 'jm-source.json'
 SEMANTIC = ROOT / 'snapshot' / 'jm-semantic.json'
-SEMANTIC_THRESHOLDS = {'tag': 0.954, 'parody': 0.948280}
+SEMANTIC_THRESHOLDS = {'tag': 0.954, 'parody': 0.948280, 'character': 0.969}
 TYPOGRAPHIC_MARKS = str.maketrans({'‐': '-', '‑': '-', '’': "'", '‘': "'", '・': '·'})
 CJK_SPACE = re.compile(r'(?<=[㐀-鿿぀-ヿ]) (?=[㐀-鿿぀-ヿ])')
 ORIGIN = 'heat-harvester:data-2026-12-14'
 FLAT = {'female', 'male', 'mixed', 'other', 'cosplayer', 'location'}
 TAG_TARGETS = FLAT | {'parody', 'character', 'language'}
-SEMANTIC_TARGETS = TAG_TARGETS - {'character'}
+SEMANTIC_TARGETS = TAG_TARGETS
 # Site-specific policy: Chinese maps only to the observed JM spelling 中文.
 # Other concepts retain all independently observed matches.
 
@@ -58,7 +58,7 @@ def semantic_aliases(db):
 def semantic_namespace(concept_ns):
     if concept_ns not in SEMANTIC_TARGETS:
         raise ValueError('Unsupported JM semantic namespace')
-    return 'parody' if concept_ns == 'parody' else 'tag'
+    return concept_ns if concept_ns in {'character', 'parody'} else 'tag'
 
 
 def install_semantic(db, fold, document):

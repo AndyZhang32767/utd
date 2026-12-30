@@ -1,4 +1,4 @@
-"""Compare observed JM tags with UTD tags and parodies using multilingual embeddings."""
+"""Compare observed JM tags with UTD tags, parodies and characters using multilingual embeddings."""
 import argparse
 from collections import defaultdict
 from contextlib import closing
@@ -233,7 +233,12 @@ def classify(db, scores):
         candidates = {uid: hit for uid, hit in candidates.items()
                       if hit[0] >= jm.SEMANTIC_THRESHOLDS[jm.semantic_namespace(uid.partition(':')[0])]}
         tag_score = jm.SEMANTIC_THRESHOLDS['tag']
-        tag_threshold_count = sum(hit[0] >= tag_score for hit in candidates.values())
+        character_count = sum(uid.startswith('character:') for uid in candidates)
+        other_count = len(candidates) - character_count
+        tag_threshold_count = sum(hit[0] >= tag_score and not uid.startswith('character:')
+                                  for uid, hit in candidates.items())
+        concept_counts = {'tag': tag_threshold_count, 'parody': other_count,
+                          'character': character_count}
         corroboration = aliases.get(jm.semantic_alias_key(utd.fold(name)), {})
         for uid, (score, query_form, alias_form) in sorted(candidates.items()):
             ns = uid.split(':', 1)[0]
@@ -248,9 +253,7 @@ def classify(db, scores):
                 ],
             }
             row = dict(name=name, id=uid, namespace=ns, score=score, evidence=evidence)
-            # Count competitors at the same threshold as the current match.
-            evidence['semantic_concept_count'] = (len(candidates) if ns == 'parody'
-                                                  else tag_threshold_count)
+            evidence['semantic_concept_count'] = concept_counts[jm.semantic_namespace(ns)]
             if uid in exact[name]:
                 exact_candidates.append(row)
                 continue
@@ -264,7 +267,7 @@ def classify(db, scores):
 def summarize(db, matches, exact_candidates, review):
     total = db.execute("SELECT count(*) FROM jm_observed WHERE ns='tag'").fetchone()[0]
     stats = {}
-    for ns in ('tag', 'parody'):
+    for ns in jm.SEMANTIC_THRESHOLDS:
         existing = list(db.execute("""
             SELECT DISTINCT name, id FROM native
             WHERE site='jm' AND ns=? AND kind!='semantic'
@@ -288,11 +291,11 @@ def summarize(db, matches, exact_candidates, review):
             review_names=len(pending_names),
             unmatched_names=total - len(exact_names | added_names),
         )
-        if ns == 'parody':
+        if ns in {'parody', 'character'}:
             covered = {uid for _, uid in existing} | {row['id'] for row in added}
             stats[ns]['utd_concepts_covered'] = len(covered)
             stats[ns]['utd_concepts_total'] = db.execute(
-                "SELECT count(*) FROM concept WHERE ns='parody'").fetchone()[0]
+                'SELECT count(*) FROM concept WHERE ns=?', (ns,)).fetchone()[0]
     return stats
 
 
@@ -311,7 +314,7 @@ def write_review(path, rows):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Compare JM tags with ordinary UTD tags and parodies.')
+    parser = argparse.ArgumentParser(description='Compare JM tags with ordinary UTD tags, parodies and characters.')
     parser.add_argument('model_dir', type=Path, nargs='?',
                         help='directory containing the local model.onnx and tokenizer.json')
     google = parser.add_mutually_exclusive_group()
