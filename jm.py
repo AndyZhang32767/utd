@@ -4,19 +4,21 @@ import hashlib
 import json
 import math
 import re
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 ARTISTS = ROOT / 'snapshot' / 'ja-artists.json'
 SOURCE = ROOT / 'jm-source.json'
-SEMANTIC = ROOT / 'snapshot' / 'jm-parody-semantic.json'
-SEMANTIC_THRESHOLD = 0.80
+SEMANTIC = ROOT / 'snapshot' / 'jm-semantic.json'
+SEMANTIC_THRESHOLD = 0.90
 TYPOGRAPHIC_MARKS = str.maketrans({'‐': '-', '‑': '-', '’': "'", '‘': "'", '・': '·'})
 CJK_SPACE = re.compile(r'(?<=[㐀-鿿぀-ヿ]) (?=[㐀-鿿぀-ヿ])')
 ORIGIN = 'heat-harvester:data-2026-12-14'
 FLAT = {'female', 'male', 'mixed', 'other', 'cosplayer', 'location'}
 TAG_TARGETS = FLAT | {'parody', 'character', 'language'}
+SEMANTIC_TARGETS = TAG_TARGETS - {'character'}
 # Site-specific policy: Chinese maps only to the observed JM spelling 中文.
 # Other concepts retain all independently observed matches.
 
@@ -37,26 +39,62 @@ def typography_key(value):
     return CJK_SPACE.sub('', value.translate(TYPOGRAPHIC_MARKS))
 
 
+def semantic_alias_key(folded):
+    # Keep meaningful symbols such as "+" while ignoring spacing and punctuation.
+    key = ''.join(ch for ch in folded if unicodedata.category(ch)[0] not in 'PZ')
+    return key if sum(ch.isalnum() for ch in key) >= 2 else ''
+
+
+def semantic_aliases(db):
+    aliases = defaultdict(lambda: defaultdict(set))
+    for folded, uid, source, original in db.execute(
+            "SELECT folded, id, source, original FROM alias WHERE source!='jm'"):
+        key = semantic_alias_key(folded)
+        if key:
+            aliases[key][uid].add((source, original))
+    return aliases
+
+
+def semantic_namespace(concept_ns):
+    if concept_ns not in SEMANTIC_TARGETS:
+        raise ValueError('Unsupported JM semantic namespace')
+    return 'parody' if concept_ns == 'parody' else 'tag'
+
+
 def install_semantic(db, fold, document):
     if document['threshold'] != SEMANTIC_THRESHOLD:
         raise ValueError('Unexpected JM semantic threshold')
     sources = json.dumps([ORIGIN + ':jm_tags.csv.gz:tag', 'embedding:' + document['model']])
+    aliases = semantic_aliases(db)
+    seen = set()
     for row in document['matches']:
         name, uid, score = row['name'], row['id'], row['score']
         if not math.isfinite(score) or not SEMANTIC_THRESHOLD <= score <= 1:
             raise ValueError('JM semantic match outside accepted range')
-        if not db.execute("select 1 from jm_observed where ns='tag' and name=?", (name,)).fetchone():
+        if name in seen or (uid == 'language:chinese' and name != '中文'):
+            raise ValueError('Conflicting JM semantic match')
+        seen.add(name)
+        if not db.execute("SELECT 1 FROM jm_observed WHERE ns='tag' AND name=?", (name,)).fetchone():
             raise ValueError('JM semantic match is absent from the snapshot')
-        if not db.execute("select 1 from concept where ns='parody' and id=?", (uid,)).fetchone():
-            raise ValueError('JM semantic match has an unknown parody ID')
-        if db.execute("""select 1 from native where site='jm' and ns='parody' and name=?
-                         and (id=? or kind!='semantic')""", (name, uid)).fetchone():
-            continue
+        concept = db.execute('SELECT ns FROM concept WHERE id=?', (uid,)).fetchone()
+        if concept is None or row['namespace'] != concept[0]:
+            raise ValueError('JM semantic match has an unknown or inconsistent concept ID')
+        ns = semantic_namespace(concept[0])
         key = fold(name)
-        db.execute("insert or ignore into jm_term values('parody',?,?,?,?,?)",
-                   (name, name, key, key, sources))
-        db.execute("insert into native values('jm','parody',?,?,'semantic')", (name, uid))
-        db.execute("insert into alias values(?,?,?,'jm',?)", (key, key, uid, name))
+        if aliases.get(semantic_alias_key(key), {}).keys() != {uid}:
+            raise ValueError('JM semantic match lacks unique alias evidence')
+        existing = {existing_id for existing_id, in db.execute("""
+            SELECT id FROM native WHERE site='jm' AND ns!='artist' AND name=?
+        """, (name,))}
+        if existing - {uid}:
+            raise ValueError('JM semantic match conflicts with an existing association')
+        if uid in existing:
+            continue
+        db.execute("INSERT OR IGNORE INTO jm_term VALUES(?,?,?,?,?,?)",
+                   (ns, name, name, key, key, sources))
+        db.execute("UPDATE jm_term SET sources=? WHERE ns=? AND name=?", (sources, ns, name))
+        db.execute("INSERT INTO native VALUES('jm',?,?,?,'semantic')", (ns, name, uid))
+        db.execute("INSERT INTO alias VALUES(?,?,?,'jm',?)", (key, key, uid, name))
 
 
 def install(db, fold, records=None, artists=None):

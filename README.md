@@ -140,24 +140,30 @@ python utd.py convert auto jm '龙王的工作！'
 
 返回两个真实的原生标签：`龙王的工作`、`龍王的工作`（均无感叹号）。
 
-### 原作语义关联
+### 普通标签与原作的语义关联
 
-`snapshot/jm-parody-semantic.json` 记录 JM 原生标签与 UTD 原作的语义关联、余弦分数和模型版本。生成时比对简中、繁中、已有日文别名和其他别名，同时比较原写法与简繁折叠形式。全量试跑中，仅使用 0.80 分数会让普通标签匹配到无关原作。入库时要求相似度达到 0.80，且忽略空格和标点后存在指向唯一原作的既有别名证据。结果在 `native` 中标记为 `semantic`。
+全量匹配把 JM 快照中每个原始标签同时与 UTD 的普通标签和原作比对。普通标签包括 `female`、`male`、`mixed`、`other`、`cosplayer`、`location` 和 `language`，在 JM 侧统一为 `tag`。原作为 `parody`。现有角色和作者关联照常恢复。
 
-同一原作的多个 JM 原生拼写在 `native` 表中各占一行，共用原作 ID。查询会在一个结果的 `targets` 数组中返回这些拼写。例如「龙王的工作」和「龍王的工作」共用 `parody:ryuuou no oshigoto`。
+比对使用词库已有的简中、繁中、日文别名及含罗马字的原始键和别名，也比较简繁折叠形式。同一 JM 拼写与同一 UTD 概念比较多个形式时，保留最高余弦分数。门槛为 0.90。已有精确关联全部保留。新候选仅在唯一命中一个概念且有独立的唯一词库别名支持时写入 `native`，标记为 `semantic`。不同概念的现有精确关联也会阻止新候选入库。别名证据可忽略空格和标点，保留有含义的符号。
 
-重新生成需安装 NumPy、ONNX Runtime 和 `tokenizers==0.22.2`。从[固定模型版本](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42)下载 `tokenizer.json` 和 `onnx/model_quint8_avx2.onnx`，将后者保存为 `model.onnx`。将两个文件放在同一目录后运行：
+- `snapshot/jm-semantic.json` 包含通过审核规则的新关联、达到门槛的现有精确关联、模型和统计。
+- `snapshot/jm-semantic-review.jsonl` 包含其余达到门槛的候选。每行记录 JM 原始拼写、UTD 概念 ID 和命名空间、相似度、比对形式、别名证据及待审原因。
+- 同一个概念的多个 JM 原始拼写在 `native` 表中各占一行，共享概念 ID。查询在同一个 `targets` 数组中返回这些拼写。
+
+统计对两个命名空间分别使用全部 JM 原始标签作分母。待审数按原始拼写去重，另记候选行数。已有精确关联的拼写仍可能对应其他待审候选。未匹配指该命名空间既无精确关联、无新正式关联、也无达到门槛的待审候选。原作覆盖率以全部 UTD 原作概念为分母，以至少具有一条正式 JM 关联的原作概念为分子。
+
+重新生成 Gemini 结果需 NumPy 和已配置的 `GEMINI_API_KEY`。配置在环境密钥中完成。小样本命令可独立验证 API。全量命令会向 Gemini 发送用于比对的标签文本，并在本地缓存已收到的向量以便续跑。
 
 ```sh
 python restore.py
-python jm_semantic.py /path/to/model-directory
+python jm_semantic.py --google-smoke
+python jm_semantic.py --google
 python restore.py --refresh-manifest
 python export_native.py
+python -m unittest -v
 ```
 
-模型只用于重新生成关联。使用已提交快照恢复和查询时只需 Python 标准库。
-
-也可通过环境变量 `GEMINI_API_KEY` 使用 Google 的 `gemini-embedding-2`。运行 `python jm_semantic.py --google-smoke` 可比较少量简繁日标题。该命令不会修改数据库或快照。运行 `python jm_semantic.py --google` 会向 Gemini API 发送用于比对的现有标签文本并重新生成语义快照。不同模型的 0.80 门槛可能得到不同结果。
+恢复和查询已提交的快照只需 Python 标准库。也可用本地模型生成候选。安装 NumPy、ONNX Runtime 和 `tokenizers==0.22.2`，从[固定模型版本](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42)下载 `tokenizer.json` 和 `onnx/model_quint8_avx2.onnx`，将后者保存为 `model.onnx`，然后运行 `python jm_semantic.py /path/to/model-directory`。
 
 ### 数据文件
 
