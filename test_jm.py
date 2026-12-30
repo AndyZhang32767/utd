@@ -123,6 +123,24 @@ class JMTests(unittest.TestCase):
         )}, {'translation', 'semantic'})
 
 
+    def test_character_semantic_threshold(self):
+        self.add_semantic_fixture()
+        matches, _, _ = classify(self.db, {
+            '示例 标籤': {'character:d': (0.969, '示例 标籤', '未采集角色')},
+            '误判标签': {'character:d': (0.968999, '误判标签', '未采集角色')},
+        })
+        self.assertEqual([row['name'] for row in matches], ['示例 标籤'])
+        document = dict(model='fixture', thresholds=jm.SEMANTIC_THRESHOLDS, matches=matches)
+        jm.install_semantic(self.db, utd.fold, document)
+        result = utd.convert(self.db, 'eh', 'jm', 'character:未采集角色')
+        self.assertEqual(result['results'][0]['targets'], [
+            dict(namespace='character', name='示例 标籤', kind='semantic', lossy=False),
+        ])
+        matches[0]['score'] = 0.968999
+        with self.assertRaisesRegex(ValueError, 'outside accepted range'):
+            jm.install_semantic(self.db, utd.fold, document)
+
+
     def test_export_jm_ignore(self):
         self.add_semantic_fixture()
         jm.install_semantic(self.db, utd.fold, dict(model='fixture', thresholds=jm.SEMANTIC_THRESHOLDS,
