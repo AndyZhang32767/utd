@@ -10,8 +10,13 @@ import utd, jm
 def restore(refresh_manifest=False):
     manifest=json.loads((utd.OUT/'manifest.json').read_text('utf8'))
     data=gzip.decompress(b''.join(p.read_bytes() for p in sorted((utd.ROOT/'snapshot').glob('utd.gz.*'))))
-    if utd.digest(data)!=manifest['files']['utd.jsonl']:
+    data_digest = utd.digest(data)
+    if data_digest != manifest['files']['utd.jsonl']:
         raise ValueError('Snapshot checksum mismatch')
+    if jm.SEMANTIC.exists():
+        semantic = json.loads(jm.SEMANTIC.read_text('utf8'))
+        if semantic['utd_snapshot_sha256'] != data_digest:
+            raise ValueError('JM semantic crosswalk uses a different UTD snapshot')
     if not refresh_manifest and utd.digest(jm.snapshot_bytes())!=manifest['jm']['snapshot_sha256']:
         raise ValueError('JM observed snapshot checksum mismatch')
     if not refresh_manifest and utd.digest(jm.ARTISTS.read_bytes())!=manifest['jm']['ja_artists_sha256']:

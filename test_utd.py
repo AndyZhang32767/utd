@@ -30,10 +30,13 @@ class Tests(unittest.TestCase):
         self.assertTrue(self.query('eh','nh',r['results'][0]['id'])['results'][0]['targets'][0]['lossy'])
     def test_observed_works(self):
         r=self.query('auto','jm','龙王的工作！')
-        targets=r['results'][0]['targets']
-        self.assertEqual({t['name'] for t in targets},{'龙王的工作','龍王的工作'})
-        self.assertTrue(all(t['kind']=='translation' for t in targets))
-        self.assertEqual(r['jmCount'],2)
+        targets = next(row['targets'] for row in r['results']
+                       if row['id'] == 'parody:ryuuou no oshigoto')
+        self.assertEqual({t['name'] for t in targets if t['kind'] == 'translation'},
+                         {'龙王的工作', '龍王的工作'})
+        self.assertEqual({t['name'] for t in targets},
+                         {entry['name'] for entry in r['jmEntries']
+                          if 'parody:ryuuou no oshigoto' in entry['ids']})
     def test_chinese_single(self):
         r=self.query('eh','jm','language:chinese')
         names={t['name'] for t in r['results'][0]['targets']}

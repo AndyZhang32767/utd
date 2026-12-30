@@ -33,9 +33,9 @@
     "ht": 0
   },
   "files": {
-    "utd.sqlite": "1dab9cd00b76a53a9157016e2c4bcc024d45e7a5fbc9e51202d445932f0aa160",
+    "utd.sqlite": "06791d904e4719548f25d4b93e9d9ebc4e81a28f69d52d48e2b5303e1cb8a313",
     "utd.jsonl": "48c62277f8892aaaf17b0b5cc607b57b94851f97e94bd529143c0f7e9ddef906",
-    "jm-observed.jsonl": "c5c4be66e1371ad1f8d363b3aee4e7ab6b9eb260f14014438eddb5c00d01e9ce"
+    "jm-observed.jsonl": "ae883a987a765f0497472f85e4fe79dfa47af51456a38faf22dcc69e4d50c432"
   },
   "jm": {
     "source": {
@@ -65,10 +65,10 @@
     "ja_artists_sha256": "e635aafa176df13ceea626dd7d4d2f4313e8849d83c93534b0719a7a8557a6fb",
     "observed_tags": 69637,
     "observed_artists": 18203,
-    "terms": 87896,
-    "linked": 8104,
-    "links": 8697,
-    "multi_concept": 573,
-    "multi_name": 904
+    "terms": 89178,
+    "linked": 10200,
+    "links": 11509,
+    "multi_concept": 1173,
+    "multi_name": 1594
   }
 }
