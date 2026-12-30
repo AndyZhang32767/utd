@@ -142,7 +142,7 @@ python utd.py convert auto jm '龙王的工作！'
 
 ### 原作语义关联
 
-`snapshot/jm-parody-semantic.json` 记录 JM 原生标签与 UTD 原作的语义关联、余弦分数和模型版本。生成时比对简中、繁中、已有日文别名和其他别名，同时比较原写法与简繁折叠形式。达到 0.80 的结果写入 `native`，类型标记为 `semantic`。多个原作达到门槛时保留所有候选。相似度分数衡量名称的接近程度，部分关联仍需核实作品身份。
+`snapshot/jm-parody-semantic.json` 记录 JM 原生标签与 UTD 原作的语义关联、余弦分数和模型版本。生成时比对简中、繁中、已有日文别名和其他别名，同时比较原写法与简繁折叠形式。全量试跑中，仅使用 0.80 分数会让普通标签匹配到无关原作。入库时要求相似度达到 0.80，且忽略空格和标点后存在指向唯一原作的既有别名证据。结果在 `native` 中标记为 `semantic`。
 
 同一原作的多个 JM 原生拼写在 `native` 表中各占一行，共用原作 ID。查询会在一个结果的 `targets` 数组中返回这些拼写。例如「龙王的工作」和「龍王的工作」共用 `parody:ryuuou no oshigoto`。
 
@@ -156,6 +156,8 @@ python export_native.py
 ```
 
 模型只用于重新生成关联。使用已提交快照恢复和查询时只需 Python 标准库。
+
+也可通过环境变量 `GEMINI_API_KEY` 使用 Google 的 `gemini-embedding-2`。运行 `python jm_semantic.py --google-smoke` 可比较少量简繁日标题。该命令不会修改数据库或快照。运行 `python jm_semantic.py --google` 会向 Gemini API 发送用于比对的现有标签文本并重新生成语义快照。不同模型的 0.80 门槛可能得到不同结果。
 
 ### 数据文件
 
