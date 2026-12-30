@@ -59,7 +59,7 @@ class JMTests(unittest.TestCase):
 
     def test_semantic_threshold_and_shared_native_id(self):
         self.add_semantic_fixture()
-        document = dict(model='fixture', threshold=0.90, matches=[
+        document = dict(model='fixture', threshold=0.90, direct_threshold=0.91, matches=[
             dict(name='【作品甲】', id='parody:c', namespace='parody', score=0.90),
             dict(name='示例 标籤', id='female:sample', namespace='female', score=0.92),
         ])
@@ -85,10 +85,10 @@ class JMTests(unittest.TestCase):
             '【作品甲】': {'parody:c': (0.91, '【作品甲】', '作品甲!')},
             '作品甲': {'parody:c': (0.92, '作品甲', '作品甲!')},
             '示例 标籤': {
-                'female:sample': (0.98, '示例 标籤', '示例標籤'),
+                'female:sample': (0.91, '示例 标籤', '示例標籤'),
                 'parody:c': (0.91, '示例 标籤', '作品甲!'),
             },
-            '误判标签': {'female:sample': (0.93, '误判标签', '示例标签')},
+            '误判标签': {'female:sample': (0.91, '误判标签', '示例标签')},
         }
         matches, exact, review = classify(self.db, scores)
         self.assertEqual([(row['name'], row['id']) for row in matches],
@@ -107,8 +107,30 @@ class JMTests(unittest.TestCase):
 
     def test_semantic_install_requires_evidence(self):
         self.add_semantic_fixture()
-        document = dict(model='fixture', threshold=0.90, matches=[
-            dict(name='误判标签', id='female:sample', namespace='female', score=0.99),
+        document = dict(model='fixture', threshold=0.90, direct_threshold=0.91, matches=[
+            dict(name='误判标签', id='female:sample', namespace='female', score=0.91),
         ])
         with self.assertRaisesRegex(ValueError, 'unique alias evidence'):
             jm.install_semantic(self.db, utd.fold, document)
+
+
+    def test_semantic_direct_threshold_allows_multiple_concepts(self):
+        self.add_semantic_fixture()
+        scores = {
+            '作品甲': {'female:sample': (0.92, '作品甲', '示例标签')},
+            '误判标签': {
+                'female:sample': (0.94, '误判标签', '示例标签'),
+                'parody:c': (0.93, '误判标签', '作品甲!'),
+            },
+        }
+        matches, _, review = classify(self.db, scores)
+        self.assertFalse(review)
+        self.assertEqual(len(matches), 3)
+        document = dict(model='fixture', threshold=0.90, direct_threshold=0.91, matches=matches)
+        jm.install_semantic(self.db, utd.fold, document)
+        self.assertEqual({row[0] for row in self.db.execute(
+            "SELECT id FROM native WHERE site='jm' AND name='误判标签'"
+        )}, {'female:sample', 'parody:c'})
+        self.assertEqual({row[0] for row in self.db.execute(
+            "SELECT kind FROM native WHERE site='jm' AND name='作品甲'"
+        )}, {'translation', 'semantic'})

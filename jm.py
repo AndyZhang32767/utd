@@ -13,6 +13,7 @@ ARTISTS = ROOT / 'snapshot' / 'ja-artists.json'
 SOURCE = ROOT / 'jm-source.json'
 SEMANTIC = ROOT / 'snapshot' / 'jm-semantic.json'
 SEMANTIC_THRESHOLD = 0.90
+SEMANTIC_DIRECT_THRESHOLD = 0.91
 TYPOGRAPHIC_MARKS = str.maketrans({'‐': '-', '‑': '-', '’': "'", '‘': "'", '・': '·'})
 CJK_SPACE = re.compile(r'(?<=[㐀-鿿぀-ヿ]) (?=[㐀-鿿぀-ヿ])')
 ORIGIN = 'heat-harvester:data-2026-12-14'
@@ -62,7 +63,8 @@ def semantic_namespace(concept_ns):
 
 
 def install_semantic(db, fold, document):
-    if document['threshold'] != SEMANTIC_THRESHOLD:
+    if (document['threshold'] != SEMANTIC_THRESHOLD or
+            document['direct_threshold'] != SEMANTIC_DIRECT_THRESHOLD):
         raise ValueError('Unexpected JM semantic threshold')
     sources = json.dumps([ORIGIN + ':jm_tags.csv.gz:tag', 'embedding:' + document['model']])
     aliases = semantic_aliases(db)
@@ -71,9 +73,9 @@ def install_semantic(db, fold, document):
         name, uid, score = row['name'], row['id'], row['score']
         if not math.isfinite(score) or not SEMANTIC_THRESHOLD <= score <= 1:
             raise ValueError('JM semantic match outside accepted range')
-        if name in seen or (uid == 'language:chinese' and name != '中文'):
+        if (name, uid) in seen or (uid == 'language:chinese' and name != '中文'):
             raise ValueError('Conflicting JM semantic match')
-        seen.add(name)
+        seen.add((name, uid))
         if not db.execute("SELECT 1 FROM jm_observed WHERE ns='tag' AND name=?", (name,)).fetchone():
             raise ValueError('JM semantic match is absent from the snapshot')
         concept = db.execute('SELECT ns FROM concept WHERE id=?', (uid,)).fetchone()
@@ -81,18 +83,27 @@ def install_semantic(db, fold, document):
             raise ValueError('JM semantic match has an unknown or inconsistent concept ID')
         ns = semantic_namespace(concept[0])
         key = fold(name)
-        if aliases.get(semantic_alias_key(key), {}).keys() != {uid}:
-            raise ValueError('JM semantic match lacks unique alias evidence')
-        existing = {existing_id for existing_id, in db.execute("""
-            SELECT id FROM native WHERE site='jm' AND ns!='artist' AND name=?
-        """, (name,))}
-        if existing - {uid}:
-            raise ValueError('JM semantic match conflicts with an existing association')
-        if uid in existing:
+        if score <= SEMANTIC_DIRECT_THRESHOLD:
+            if aliases.get(semantic_alias_key(key), {}).keys() != {uid}:
+                raise ValueError('JM semantic match lacks unique alias evidence')
+            if db.execute("""
+                SELECT 1 FROM native
+                WHERE site='jm' AND ns!='artist' AND name=? AND kind!='semantic' AND id!=?
+            """, (name, uid)).fetchone():
+                raise ValueError('JM semantic match conflicts with an existing exact association')
+        if db.execute("""
+            SELECT 1 FROM native WHERE site='jm' AND ns=? AND name=? AND id=?
+        """, (ns, name, uid)).fetchone():
             continue
-        db.execute("INSERT OR IGNORE INTO jm_term VALUES(?,?,?,?,?,?)",
-                   (ns, name, name, key, key, sources))
-        db.execute("UPDATE jm_term SET sources=? WHERE ns=? AND name=?", (sources, ns, name))
+        term = db.execute('SELECT sources FROM jm_term WHERE ns=? AND name=? AND translation=?',
+                          (ns, name, name)).fetchone()
+        if term:
+            combined = list(dict.fromkeys(json.loads(term[0]) + json.loads(sources)))
+            db.execute("UPDATE jm_term SET sources=? WHERE ns=? AND name=? AND translation=?",
+                       (json.dumps(combined), ns, name, name))
+        else:
+            db.execute("INSERT INTO jm_term VALUES(?,?,?,?,?,?)",
+                       (ns, name, name, key, key, sources))
         db.execute("INSERT INTO native VALUES('jm',?,?,?,'semantic')", (ns, name, uid))
         db.execute("INSERT INTO alias VALUES(?,?,?,'jm',?)", (key, key, uid, name))
 

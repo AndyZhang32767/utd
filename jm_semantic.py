@@ -233,7 +233,6 @@ def classify(db, scores):
         for uid, (score, query_form, alias_form) in sorted(candidates.items()):
             ns = uid.split(':', 1)[0]
             other_exact = sorted(exact[name] - {uid})
-            other_candidates = sorted(candidates.keys() - {uid})
             alias_ids = sorted(corroboration)
             evidence = {
                 'matched_alias_form': alias_form,
@@ -249,20 +248,24 @@ def classify(db, scores):
             if uid in exact[name]:
                 exact_candidates.append(row)
                 continue
+            restricted = uid == 'language:chinese' and name != '中文'
+            if score > jm.SEMANTIC_DIRECT_THRESHOLD and not restricted:
+                matches.append(dict(row, acceptance='score_above_direct_threshold'))
+                continue
             reasons = []
-            if other_candidates:
+            if len(candidates) > 1:
                 reasons.append('multiple_semantic_concepts')
             if other_exact:
                 reasons.append('conflicting_exact_associations')
                 evidence['conflicting_exact_ids'] = other_exact
             if alias_ids != [uid]:
                 reasons.append('no_unique_supporting_alias')
-            if uid == 'language:chinese' and name != '中文':
+            if restricted:
                 reasons.append('restricted_native_spelling')
             if reasons:
                 review.append(dict(row, reasons=reasons))
             else:
-                matches.append(row)
+                matches.append(dict(row, acceptance='unique_alias'))
     return matches, exact_candidates, review
 
 
@@ -358,6 +361,7 @@ def main():
     write_json(jm.SEMANTIC, {
         **model,
         'threshold': jm.SEMANTIC_THRESHOLD,
+        'direct_threshold': jm.SEMANTIC_DIRECT_THRESHOLD,
         'snapshot_sha256': utd.digest(jm.snapshot_bytes()),
         'utd_snapshot_sha256': utd.digest((utd.OUT / 'utd.jsonl').read_bytes()),
         'review_file': review_path.name,
