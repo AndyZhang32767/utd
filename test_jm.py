@@ -1,6 +1,10 @@
 import sqlite3, unittest
+from contextlib import closing
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import utd, jm
 from jm_semantic import classify, summarize
+from export_native import export_jm_ignore
 
 class JMTests(unittest.TestCase):
     def setUp(self):
@@ -59,9 +63,9 @@ class JMTests(unittest.TestCase):
 
     def test_semantic_threshold_and_shared_native_id(self):
         self.add_semantic_fixture()
-        document = dict(model='fixture', threshold=0.90, direct_threshold=0.91, matches=[
-            dict(name='【作品甲】', id='parody:c', namespace='parody', score=0.90),
-            dict(name='示例 标籤', id='female:sample', namespace='female', score=0.92),
+        document = dict(model='fixture', threshold=jm.SEMANTIC_THRESHOLD, matches=[
+            dict(name='【作品甲】', id='parody:c', namespace='parody', score=0.954),
+            dict(name='示例 标籤', id='female:sample', namespace='female', score=0.96),
         ])
         jm.install_semantic(self.db, utd.fold, document)
         jm.install_semantic(self.db, utd.fold, document)
@@ -75,58 +79,41 @@ class JMTests(unittest.TestCase):
         self.assertEqual(result['results'][0]['targets'], [
             dict(name='示例 标籤', namespace='tag', kind='semantic', lossy=False),
         ])
-        document['matches'][0]['score'] = 0.89
+        document['matches'][0]['score'] = 0.953999
         with self.assertRaises(ValueError):
             jm.install_semantic(self.db, utd.fold, document)
 
-    def test_semantic_review_and_coverage(self):
+    def test_semantic_filter_and_coverage(self):
         self.add_semantic_fixture()
         scores = {
-            '【作品甲】': {'parody:c': (0.91, '【作品甲】', '作品甲!')},
-            '作品甲': {'parody:c': (0.92, '作品甲', '作品甲!')},
-            '示例 标籤': {
-                'female:sample': (0.91, '示例 标籤', '示例標籤'),
-                'parody:c': (0.91, '示例 标籤', '作品甲!'),
-            },
-            '误判标签': {'female:sample': (0.91, '误判标签', '示例标签')},
+            '【作品甲】': {'parody:c': (0.954, '【作品甲】', '作品甲!')},
+            '作品甲': {'parody:c': (0.99, '作品甲', '作品甲!')},
+            '示例 标籤': {'female:sample': (0.953999, '示例 标籤', '示例標籤')},
+            '误判标签': {'language:chinese': (0.99, '误判标签', '中文')},
         }
         matches, exact, review = classify(self.db, scores)
         self.assertEqual([(row['name'], row['id']) for row in matches],
                          [('【作品甲】', 'parody:c')])
         self.assertEqual([row['name'] for row in exact], ['作品甲'])
-        self.assertEqual(len(review), 3)
-        self.assertEqual(
-            next(row for row in review if row['id'] == 'female:sample'
-                 and row['name'] == '示例 标籤')['reasons'],
-            ['multiple_semantic_concepts'],
-        )
+        self.assertEqual([row['reasons'] for row in review], [['restricted_native_spelling']])
         stats = summarize(self.db, matches, exact, review)
-        self.assertEqual(stats['tag']['review_names'], 2)
-        self.assertEqual(stats['tag']['unmatched_names'], 4)
+        self.assertEqual(stats['tag']['review_names'], 1)
+        self.assertEqual(stats['tag']['unmatched_names'], 6)
         self.assertEqual(stats['parody']['utd_concepts_covered'], 1)
 
-    def test_semantic_install_requires_evidence(self):
-        self.add_semantic_fixture()
-        document = dict(model='fixture', threshold=0.90, direct_threshold=0.91, matches=[
-            dict(name='误判标签', id='female:sample', namespace='female', score=0.91),
-        ])
-        with self.assertRaisesRegex(ValueError, 'unique alias evidence'):
-            jm.install_semantic(self.db, utd.fold, document)
-
-
-    def test_semantic_direct_threshold_allows_multiple_concepts(self):
+    def test_semantic_threshold_allows_multiple_concepts(self):
         self.add_semantic_fixture()
         scores = {
-            '作品甲': {'female:sample': (0.92, '作品甲', '示例标签')},
+            '作品甲': {'female:sample': (0.96, '作品甲', '示例标签')},
             '误判标签': {
-                'female:sample': (0.94, '误判标签', '示例标签'),
-                'parody:c': (0.93, '误判标签', '作品甲!'),
+                'female:sample': (0.96, '误判标签', '示例标签'),
+                'parody:c': (0.955, '误判标签', '作品甲!'),
             },
         }
         matches, _, review = classify(self.db, scores)
         self.assertFalse(review)
         self.assertEqual(len(matches), 3)
-        document = dict(model='fixture', threshold=0.90, direct_threshold=0.91, matches=matches)
+        document = dict(model='fixture', threshold=jm.SEMANTIC_THRESHOLD, matches=matches)
         jm.install_semantic(self.db, utd.fold, document)
         self.assertEqual({row[0] for row in self.db.execute(
             "SELECT id FROM native WHERE site='jm' AND name='误判标签'"
@@ -134,3 +121,24 @@ class JMTests(unittest.TestCase):
         self.assertEqual({row[0] for row in self.db.execute(
             "SELECT kind FROM native WHERE site='jm' AND name='作品甲'"
         )}, {'translation', 'semantic'})
+
+
+    def test_export_jm_ignore(self):
+        self.add_semantic_fixture()
+        jm.install_semantic(self.db, utd.fold, dict(model='fixture', threshold=jm.SEMANTIC_THRESHOLD,
+            matches=[dict(name='【作品甲】', id='parody:c', namespace='parody', score=0.96)]))
+        # A source author with the same spelling is independent of the raw tag.
+        self.db.execute("INSERT INTO native VALUES('jm','artist','同名标签','artist:a','translation')")
+        with TemporaryDirectory() as folder:
+            source = Path(folder) / 'source.sqlite'
+            destination = source.with_name('JM_ignore.sqlite')
+            self.db.commit()
+            with closing(sqlite3.connect(source)) as copy:
+                self.db.backup(copy)
+            export_jm_ignore(source, destination)
+            with closing(sqlite3.connect(destination)) as result:
+                self.assertCountEqual(
+                    result.execute('SELECT ns,name,albums FROM JM_ignore').fetchall(),
+                    [('tag', '未收录标签', 1), ('tag', '示例 标籤', 1),
+                     ('tag', '误判标签', 1), ('tag', '同名标签', 1)],
+                )

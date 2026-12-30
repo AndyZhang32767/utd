@@ -12,8 +12,7 @@ ROOT = Path(__file__).resolve().parent
 ARTISTS = ROOT / 'snapshot' / 'ja-artists.json'
 SOURCE = ROOT / 'jm-source.json'
 SEMANTIC = ROOT / 'snapshot' / 'jm-semantic.json'
-SEMANTIC_THRESHOLD = 0.90
-SEMANTIC_DIRECT_THRESHOLD = 0.91
+SEMANTIC_THRESHOLD = 0.954
 TYPOGRAPHIC_MARKS = str.maketrans({'‐': '-', '‑': '-', '’': "'", '‘': "'", '・': '·'})
 CJK_SPACE = re.compile(r'(?<=[㐀-鿿぀-ヿ]) (?=[㐀-鿿぀-ヿ])')
 ORIGIN = 'heat-harvester:data-2026-12-14'
@@ -63,11 +62,9 @@ def semantic_namespace(concept_ns):
 
 
 def install_semantic(db, fold, document):
-    if (document['threshold'] != SEMANTIC_THRESHOLD or
-            document['direct_threshold'] != SEMANTIC_DIRECT_THRESHOLD):
+    if document['threshold'] != SEMANTIC_THRESHOLD:
         raise ValueError('Unexpected JM semantic threshold')
     sources = json.dumps([ORIGIN + ':jm_tags.csv.gz:tag', 'embedding:' + document['model']])
-    aliases = semantic_aliases(db)
     seen = set()
     for row in document['matches']:
         name, uid, score = row['name'], row['id'], row['score']
@@ -83,14 +80,6 @@ def install_semantic(db, fold, document):
             raise ValueError('JM semantic match has an unknown or inconsistent concept ID')
         ns = semantic_namespace(concept[0])
         key = fold(name)
-        if score <= SEMANTIC_DIRECT_THRESHOLD:
-            if aliases.get(semantic_alias_key(key), {}).keys() != {uid}:
-                raise ValueError('JM semantic match lacks unique alias evidence')
-            if db.execute("""
-                SELECT 1 FROM native
-                WHERE site='jm' AND ns!='artist' AND name=? AND kind!='semantic' AND id!=?
-            """, (name, uid)).fetchone():
-                raise ValueError('JM semantic match conflicts with an existing exact association')
         if db.execute("""
             SELECT 1 FROM native WHERE site='jm' AND ns=? AND name=? AND id=?
         """, (ns, name, uid)).fetchone():

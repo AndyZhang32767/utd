@@ -138,19 +138,19 @@ TSCharacters.txt 来自 https://github.com/BYVoid/OpenCC/blob/master/data/dictio
 python utd.py convert auto jm '龙王的工作！'
 ```
 
-该概念的 `targets` 包含精确关联「龙王的工作」「龍王的工作」，以及当前快照中的语义关联「りゅうおうのおしごと」「龍王」。
+该概念的 `targets` 包含精确关联「龙王的工作」「龍王的工作」。
 
 ### 普通标签与原作的语义关联
 
 全量匹配把 JM 快照中每个原始标签同时与 UTD 的普通标签和原作比对。普通标签包括 `female`、`male`、`mixed`、`other`、`cosplayer`、`location` 和 `language`，在 JM 侧统一为 `tag`。原作为 `parody`。现有角色和作者关联照常恢复。
 
-比对使用词库已有的简中、繁中、日文别名及含罗马字的原始键和别名，也比较简繁折叠形式。同一 JM 拼写与同一 UTD 概念比较多个形式时，保留最高余弦分数。门槛为 0.90。已有精确关联全部保留。余弦分数严格大于 0.91 的候选直接写入 `native`，包括同一原词命中多个概念的情况。0.90 到 0.91（含端点）的候选仍需唯一命中、独立的唯一词库别名支持，且没有冲突的精确关联。新增关联标记为 `semantic`。语言特例继续限制 `language:chinese` 只绑定原词「中文」。别名证据可忽略空格和标点，保留有含义的符号。
+比对使用词库已有的简中、繁中、日文别名及含罗马字的原始键和别名，也比较简繁折叠形式。同一 JM 拼写与同一 UTD 概念比较多个形式时，保留最高余弦分数。达到 0.954 的匹配写入 `native`，新增关联标记为 `semantic`。已有精确关联全部保留。不同 UTD 概念 ID 可以共享同一个 JM 拼写。语言特例继续限制 `language:chinese` 只绑定原词「中文」。
 
-- `snapshot/jm-semantic.json` 包含通过审核规则的新关联、达到门槛的现有精确关联、模型和统计。
-- `snapshot/jm-semantic-review.jsonl` 包含其余达到门槛的候选。每行记录 JM 原始拼写、UTD 概念 ID 和命名空间、相似度、比对形式、别名证据及待审原因。
+- `snapshot/jm-semantic.json` 包含达到阈值的语义关联、达到门槛的现有精确关联、模型和统计。
+- `snapshot/jm-semantic-review.jsonl` 包含达到门槛但受拼写特例限制的候选。每行记录 JM 原始拼写、UTD 概念 ID 和命名空间、相似度、比对形式、别名证据及待审原因。
 - 同一个概念的多个 JM 原始拼写在 `native` 表中各占一行，共享概念 ID。查询在同一个 `targets` 数组中返回这些拼写。
 
-统计对两个命名空间分别使用全部 JM 原始标签作分母。待审数按原始拼写去重，另记候选行数。已有精确关联的拼写仍可能对应其他待审候选。未匹配指该命名空间既无精确关联、无新正式关联、也无达到门槛的待审候选。原作覆盖率以全部 UTD 原作概念为分母，以至少具有一条正式 JM 关联的原作概念为分子。
+统计对两个命名空间分别使用全部 JM 原始标签作分母。待审数按原始拼写去重，另记候选行数。已有精确关联的拼写仍可能对应其他待审候选。未匹配指该命名空间没有精确关联或正式语义关联。独立数据库 `JM_ignore.sqlite` 只收录在普通标签、原作和角色三个命名空间均没有正式关联的 JM 原词。原作覆盖率以全部 UTD 原作概念为分母，以至少具有一条正式 JM 关联的原作概念为分子。
 
 重新生成 Gemini 结果需 NumPy 和已配置的 `GEMINI_API_KEY`。配置在环境密钥中完成。小样本命令可独立验证 API。全量命令会向 Gemini 发送用于比对的标签文本，并在本地缓存已收到的向量以便续跑。
 
@@ -170,6 +170,7 @@ python -m unittest -v
 - `snapshot/jm-observed.gz.*`：独立的 JM 原始标签及作者名称与作品统计快照，以 CC BY-NC-SA 4.0 发布。
 - `dist/jm-observed.jsonl`：JM 原词、推断命名空间、来源、所有关联 UTD ID、译名及 albums。替代旧版 jm.json 和 jm-projected.jsonl，供 JSON 客户端与基础 utd.jsonl 一同读取。
 - `dist/native.sqlite`：可独立使用的 SQLite 数据库，包含完整的 `native(site,ns,name,id,kind)` 表和正反查索引。
+- `dist/JM_ignore.sqlite`：未匹配的 JM 原始标签，记录在 `JM_ignore(ns,name,albums)` 表中，保留原始拼写和作品计数。由 `python export_native.py` 与 `native.sqlite` 一同导出，按 CC BY-NC-SA 4.0 发布。
 - `dist/utd.sqlite`：合并数据库，保留旧查询入口及 concept/alias/native/jm_term 表。新增 `jm_observed(ns,name,albums)`，保存来源原始类型与拼写。
 - `dist/manifest.json`：版本、来源、完整性摘要及统计。
 
