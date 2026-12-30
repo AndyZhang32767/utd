@@ -42,3 +42,19 @@ class JMTests(unittest.TestCase):
 
     def test_no_partial_link(self):
         self.assertEqual(utd.convert(self.db,'jm','eh','author:筆名')['jmCount'],0)
+
+    def test_semantic_threshold_and_shared_native_id(self):
+        document = dict(model='fixture', threshold=0.80, matches=[
+            dict(name='未收录标签', id='parody:c', score=0.80),
+        ])
+        jm.install_semantic(self.db, utd.fold, document)
+        jm.install_semantic(self.db, utd.fold, document)
+        result = utd.convert(self.db, 'auto', 'jm', '作品甲！')
+        self.assertEqual(len(result['results']), 1)
+        self.assertCountEqual(
+            [(target['name'], target['kind']) for target in result['results'][0]['targets']],
+            [('作品甲', 'translation'), ('未收录标签', 'semantic')],
+        )
+        document['matches'][0]['score'] = 0.79
+        with self.assertRaises(ValueError):
+            jm.install_semantic(self.db, utd.fold, document)

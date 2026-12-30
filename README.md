@@ -140,10 +140,28 @@ python utd.py convert auto jm '龙王的工作！'
 
 返回两个真实的原生标签：`龙王的工作`、`龍王的工作`（均无感叹号）。
 
+### 原作语义关联
+
+`snapshot/jm-parody-semantic.json` 记录 JM 原生标签与 UTD 原作的语义关联、余弦分数和模型版本。生成时比对简中、繁中、已有日文别名和其他别名，同时比较原写法与简繁折叠形式。达到 0.80 的结果写入 `native`，类型标记为 `semantic`。多个原作达到门槛时保留所有候选。相似度分数衡量名称的接近程度，部分关联仍需核实作品身份。
+
+同一原作的多个 JM 原生拼写在 `native` 表中各占一行，共用原作 ID。查询会在一个结果的 `targets` 数组中返回这些拼写。例如「龙王的工作」和「龍王的工作」共用 `parody:ryuuou no oshigoto`。
+
+重新生成需安装 NumPy、ONNX Runtime 和 `tokenizers==0.22.2`。从[固定模型版本](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42)下载 `tokenizer.json` 和 `onnx/model_quint8_avx2.onnx`，将后者保存为 `model.onnx`。将两个文件放在同一目录后运行：
+
+```sh
+python restore.py
+python jm_semantic.py /path/to/model-directory
+python restore.py --refresh-manifest
+python export_native.py
+```
+
+模型只用于重新生成关联。使用已提交快照恢复和查询时只需 Python 标准库。
+
 ### 数据文件
 
 - `snapshot/jm-observed.gz.*`：独立的 JM 原始标签及作者名称与作品统计快照，以 CC BY-NC-SA 4.0 发布。
 - `dist/jm-observed.jsonl`：JM 原词、推断命名空间、来源、所有关联 UTD ID、译名及 albums。替代旧版 jm.json 和 jm-projected.jsonl，供 JSON 客户端与基础 utd.jsonl 一同读取。
+- `dist/native.sqlite`：可独立使用的 SQLite 数据库，包含完整的 `native(site,ns,name,id,kind)` 表和正反查索引。
 - `dist/utd.sqlite`：合并数据库，保留旧查询入口及 concept/alias/native/jm_term 表。新增 `jm_observed(ns,name,albums)`，保存来源原始类型与拼写。
 - `dist/manifest.json`：版本、来源、完整性摘要及统计。
 
